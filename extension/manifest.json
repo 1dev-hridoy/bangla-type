@@ -1,0 +1,58 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Bangla Type"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bangla-type@utilitybd.site",
+      "strict_min_version": "109.0"
+    }
+  },
+  "commands": {
+    "toggle-mode": {
+      "description": "Cycle Bangla Type mode: Off / Avro / Bijoy / Banglish",
+      "suggested_key": {
+        "default": "Ctrl+Shift+B"
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "all_frames": true,
+      "js": [
+        "core.js",
+        "content.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_idle",
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "description": "Type Bangla in any input field: Avro phonetic, Bijoy fixed layout, or regular Banglish that auto-converts to Bangla.",
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "Bangla Type — Avro, Bijoy & Banglish",
+  "permissions": [
+    "storage"
+  ],
+  "version": "1.2.0",
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}

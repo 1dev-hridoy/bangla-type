@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bangla Type</title>
+<style>
+  /* shadcn/ui design tokens */
+  :root {
+    --background: #ffffff; --foreground: #09090b; --card: #ffffff;
+    --primary: #0f6b39; --primary-foreground: #ffffff;
+    --muted: #f4f4f5; --muted-foreground: #71717a;
+    --accent: #eef7f0; --border: #e4e4e7; --input: #e4e4e7; --ring: #0f6b39;
+    --radius: 0.625rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #09090b; --foreground: #fafafa; --card: #09090b;
+      --primary: #22c55e; --primary-foreground: #052e16;
+      --muted: #27272a; --muted-foreground: #a1a1aa;
+      --accent: #14261a; --border: #27272a; --input: #27272a; --ring: #22c55e;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 360px; background: var(--background); color: var(--foreground);
+    font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px; line-height: 1.45; padding: 16px; -webkit-font-smoothing: antialiased;
+  }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .logo {
+    width: 36px; height: 36px; border-radius: 8px; flex: none;
+    background: var(--primary); color: var(--primary-foreground);
+    display: grid; place-items: center; font-size: 18px; font-weight: 700;
+  }
+  header h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  header p { font-size: 12.5px; color: var(--muted-foreground); }
+  .badge {
+    margin-left: auto; font-size: 11px; font-weight: 600; padding: 2px 8px;
+    border: 1px solid var(--border); border-radius: 999px; color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+  .badge.on { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+  .label { font-size: 13px; font-weight: 500; margin-bottom: 8px; display: block; }
+  .modes { display: grid; gap: 8px; }
+  .mode {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+    background: var(--card); color: var(--foreground);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px; cursor: pointer; font: inherit; transition: border-color .12s, background .12s;
+  }
+  .mode:hover { background: var(--accent); }
+  .mode:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .mode.active { border-color: var(--primary); background: var(--accent); box-shadow: 0 0 0 1px var(--primary) inset; }
+  .radio {
+    width: 16px; height: 16px; border-radius: 50%; flex: none; margin-top: 2px;
+    border: 1.5px solid var(--muted-foreground); display: grid; place-items: center;
+  }
+  .mode.active .radio { border-color: var(--primary); }
+  .mode.active .radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+  .mode .body { flex: 1; min-width: 0; }
+  .mode .title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .mode .desc { display: block; font-size: 12.5px; color: var(--muted-foreground); margin-top: 1px; }
+  .mode .example { display: block;
+    font-size: 12px; color: var(--muted-foreground); margin-top: 6px;
+    background: var(--muted); border-radius: 6px; padding: 4px 8px;
+    font-family: ui-monospace, "JetBrains Mono", monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .mode .example b { color: var(--foreground); font-weight: 600; }
+  .key {
+    font-size: 10.5px; font-weight: 600; color: var(--muted-foreground);
+    border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px;
+    font-family: ui-monospace, monospace;
+  }
+  .mode.off { padding: 10px 12px; align-items: center; }
+  .mode.off .radio { margin-top: 0; }
+  .separator { height: 1px; background: var(--border); margin: 16px 0; }
+  textarea {
+    width: 100%; height: 72px; resize: none; font: inherit; font-size: 16px;
+    background: var(--background); color: var(--foreground);
+    border: 1px solid var(--input); border-radius: var(--radius); padding: 10px 12px; outline: none;
+    transition: border-color .12s, box-shadow .12s;
+  }
+  textarea::placeholder { color: var(--muted-foreground); }
+  textarea:focus { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 22%, transparent); }
+  footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px;
+           font-size: 11.5px; color: var(--muted-foreground); }
+  kbd {
+    background: var(--muted); border: 1px solid var(--border); border-bottom-width: 2px;
+    border-radius: 5px; padding: 1px 5px; font-size: 10.5px; font-family: ui-monospace, monospace;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">ব</div>
+    <div>
+      <h1>Bangla Type</h1>
+      <p>Type Bangla in any input field</p>
+    </div>
+    <span class="badge" id="statusBadge">Avro</span>
+  </header>
+
+  <span class="label">Typing mode</span>
+  <div class="modes" id="modes" role="radiogroup" aria-label="Typing mode">
+    <button class="mode" data-mode="avro" role="radio" aria-checked="false">
+      <span class="radio"></span>
+      <span class="body">
+        <span class="title">Avro Phonetic <span class="key">1</span></span>
+        <span class="desc">Type Bangla by sound, converts live as you type.</span>
+        <span class="example">ami bondhu → <b>আমি বন্ধু</b></span>
+      </span>
+    </button>
+    <button class="mode" data-mode="bijoy" role="radio" aria-checked="false">
+      <span class="radio"></span>
+      <span class="body">
+        <span class="title">Bijoy Layout <span class="key">2</span></span>
+        <span class="desc">Fixed Bijoy key positions, Unicode output.</span>
+        <span class="example">hfQVf → <b>বাংলা</b> · j = ক · h = ব</span>
+      </span>
+    </button>
+    <button class="mode" data-mode="banglish" role="radio" aria-checked="false">
+      <span class="radio"></span>
+      <span class="body">
+        <span class="title">Banglish → বাংলা <span class="key">3</span></span>
+        <span class="desc">Regular Banglish, auto-converts on space.</span>
+        <span class="example">ami valo achi → <b>আমি ভালো আছি</b></span>
+      </span>
+    </button>
+    <button class="mode off" data-mode="off" role="radio" aria-checked="false">
+      <span class="radio"></span>
+      <span class="body"><span class="title" style="font-weight:500">Off</span></span>
+      <span class="desc">English typing</span>
+    </button>
+  </div>
+
+  <div class="separator"></div>
+
+  <label class="label" for="test">Try it here</label>
+  <textarea id="test" placeholder="Type here…"></textarea>
+
+  <footer>
+    <span>Switch anywhere: <kbd>Ctrl</kbd> + <kbd>.</kbd></span>
+    <span>v1.2.0</span>
+  </footer>
+
+  <script src="core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
