@@ -128,7 +128,7 @@
          Variants: .btn = outline, .btn.primary = default, .btn.accent = secondary.
          Toggle state is carried by [data-state="on"] + aria-pressed, as in Radix. */
       .btn:focus-visible, .tabs button:focus-visible, summary:focus-visible,
-      input[type="range"]:focus-visible, .custom-card textarea:focus-visible {
+      .custom-card textarea:focus-visible {
         outline: none;
         box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
       }
@@ -143,30 +143,114 @@
       .btn[aria-pressed="true"] .waves { opacity: 1; }
       .btn .mute-x { opacity: 1; transition: opacity .15s; }
       .btn[aria-pressed="true"] .mute-x { opacity: 0; }
-      .volume { display: inline-flex; align-items: center; gap: 8px; transition: opacity .15s; }
+      /* shadcn/ui Slider: root / track / range / thumb, native range on top
+         for pointer and keyboard support */
+      .volume { display: inline-flex; align-items: center; gap: 6px; transition: opacity .15s; }
       .volume.off { opacity: .38; }
-      .volume input[type="range"] {
-        -webkit-appearance: none; appearance: none; width: 104px; height: 4px; min-height: 0;
-        border-radius: 999px; cursor: pointer; margin: 0; padding: 0; border: 0;
-        background: linear-gradient(to right, var(--foreground) var(--p, 70%), var(--input) var(--p, 70%));
+      .btn-icon {
+        width: 36px; height: 36px; min-height: 36px; padding: 0;
+        justify-content: center; flex: none;
       }
-      .volume input[type="range"]::-webkit-slider-runnable-track {
-        height: 4px; border-radius: 999px; background: transparent;
+      .btn-icon svg { width: 16px; height: 16px; }
+      .slider {
+        position: relative; display: inline-flex; align-items: center;
+        width: 104px; height: 20px; flex: none;
+        touch-action: none; user-select: none; -webkit-user-select: none;
       }
-      .volume input[type="range"]::-moz-range-track {
-        height: 4px; border-radius: 999px; background: transparent;
+      .slider-track {
+        position: relative; width: 100%; height: 6px; flex: 1;
+        overflow: hidden; border-radius: 999px; background: var(--input);
       }
-      .volume input[type="range"]::-webkit-slider-thumb {
-        -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%;
-        background: var(--foreground); border: 2px solid var(--card); box-shadow: var(--shadow-sm); cursor: pointer;
+      .slider-range {
+        position: absolute; left: 0; top: 0; height: 100%;
+        border-radius: 999px; background: var(--primary);
       }
-      .volume input[type="range"]::-moz-range-thumb {
-        width: 14px; height: 14px; border-radius: 50%;
-        background: var(--foreground); border: 2px solid var(--card); box-shadow: var(--shadow-sm); cursor: pointer;
+      .slider-thumb {
+        position: absolute; top: 50%; width: 16px; height: 16px; z-index: 1;
+        transform: translate(-50%, -50%); pointer-events: none;
+        border-radius: 50%; border: 2px solid var(--primary);
+        background: var(--background); box-shadow: var(--shadow-sm);
+        transition: box-shadow .15s;
+      }
+      .slider:has(input:focus-visible) .slider-thumb {
+        box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+      }
+      .slider input[type="range"] {
+        -webkit-appearance: none; appearance: none;
+        position: absolute; inset: 0; z-index: 2;
+        width: 100%; height: 100%; min-height: 0;
+        margin: 0; padding: 0; border: 0; background: transparent;
+        cursor: pointer;
+      }
+      .slider input[type="range"]::-webkit-slider-runnable-track { background: transparent; }
+      .slider input[type="range"]::-moz-range-track { background: transparent; }
+      .slider input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none; width: 16px; height: 16px;
+        background: transparent; border: 0; box-shadow: none;
+      }
+      .slider input[type="range"]::-moz-range-thumb {
+        width: 16px; height: 16px; border: 0; background: transparent; box-shadow: none;
       }
       .volume .vol-val {
         font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--muted-foreground);
         min-width: 2.6em; font-variant-numeric: tabular-nums;
+      }
+
+      /* Bangla Type extension promo, shadcn Card style. In flow below the
+         typing card; a fixed side rail once the viewport has room for it. */
+      .promo {
+        position: relative; z-index: 1; display: flex; flex-direction: column;
+        align-items: flex-start; gap: 10px;
+        max-width: 980px; margin: 20px auto 0; padding: 20px 22px;
+        background: var(--card); color: var(--card-foreground);
+        border: 1px solid var(--border); border-radius: 1.25rem;
+        box-shadow: var(--shadow-sm); text-decoration: none;
+        transition: border-color .15s, box-shadow .15s, transform .15s;
+      }
+      .promo:hover { border-color: #cfc9ae; box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+      .promo:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring); }
+      .promo-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px; }
+      .promo-icon {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 42px; height: 42px; border-radius: var(--radius);
+        background: var(--accent); color: var(--accent-foreground);
+        border: 1px solid #d7e14e;
+      }
+      .promo-icon svg { width: 22px; height: 22px; }
+      .promo-badge {
+        font-family: "Inter", sans-serif; font-size: .72rem; font-weight: 600;
+        letter-spacing: .02em; padding: 3px 10px; border-radius: 999px;
+        background: var(--muted); border: 1px solid var(--border); color: var(--muted-foreground);
+        white-space: nowrap;
+      }
+      .promo-title { font-size: 1.18rem; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+      .promo-desc { color: var(--muted-foreground); font-size: .95rem; line-height: 1.6; margin: 0; }
+      .promo-modes { display: flex; flex-wrap: wrap; gap: 6px; }
+      .promo-modes span {
+        font-family: "Inter", sans-serif; font-size: .78rem; font-weight: 600;
+        padding: 3px 10px; border-radius: 999px;
+        border: 1px solid var(--input); color: var(--foreground); background: var(--card);
+      }
+      .promo-cta {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 42px; padding: 9px 14px; margin-top: 2px; white-space: nowrap;
+        background: var(--primary); color: var(--primary-foreground);
+        border: 1px solid var(--primary); border-radius: var(--radius);
+        font-weight: 600; font-size: .95rem; box-shadow: var(--shadow-sm);
+      }
+      .promo:hover .promo-cta { background: #2a2a28; }
+      .promo-cta svg { width: 17px; height: 17px; flex: none; }
+      .promo-note { color: var(--muted-foreground); font-size: .82rem; }
+      @media (min-width: 1280px) {
+        .wrap { margin-right: 292px; }
+        .promo {
+          position: fixed; right: 20px; top: 50%; z-index: 10;
+          width: 252px; max-width: 252px; margin: 0; padding: 20px;
+          transform: translateY(-50%);
+        }
+        .promo:hover { transform: translateY(calc(-50% - 2px)); }
+        .promo-cta { align-self: stretch; }
+        .promo-note { align-self: center; text-align: center; }
       }
 
       /* custom text */
@@ -397,7 +481,7 @@
       @media (prefers-reduced-motion: reduce) {
         .caret, .glyphs span, .compose.shake, .stat .tile.pop { animation: none; }
         .eyebrow, h1, .subtitle, .dialog, .custom-card.show { animation: none; }
-        .passage .inner, .passage-caret, .g, .w { transition: none; }
+        .passage .inner, .passage-caret, .g, .w, .promo, .slider-thumb { transition: none; }
         .passage-caret { animation: none; }
       }
       @media (max-width: 640px) {
@@ -411,7 +495,10 @@
         .key .shift-bn { display: none; }
         .tabs button { padding: 6px 10px; font-size: .9rem; }
         .settings { padding: 14px 14px 16px; gap: 12px 18px; justify-content: flex-start; }
-        .volume input[type="range"] { width: 84px; }
+        .slider { width: 64px; }
+        .volume .vol-val { min-width: 2.3em; }
+        .promo { padding: 18px; }
+        .promo-cta { align-self: stretch; }
         .dialog .grid { grid-template-columns: repeat(3, 1fr); }
         .stats { flex-wrap: nowrap; gap: 8px; }
         .stat .tile { width: 20vw; height: 20vw; max-width: 84px; max-height: 84px; font-size: 1.55rem; border-radius: 1.2rem; }
@@ -472,7 +559,17 @@
               <span>সাউন্ড</span>
             </button>
             <span class="volume" id="volumeWrap">
-              <input type="range" data-slot="slider" style="--p:70%" id="volume" min="0" max="100" step="1" value="70" aria-label="সাউন্ডের ভলিউম" />
+              <button class="btn btn-icon" data-slot="button" data-variant="outline" data-size="icon" id="volumeDown" type="button" aria-label="সাউন্ড কমান">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+              </button>
+              <span class="slider" data-slot="slider">
+                <span class="slider-track" data-slot="slider-track"><span class="slider-range" data-slot="slider-range" id="volumeRange" style="width:70%"></span></span>
+                <span class="slider-thumb" data-slot="slider-thumb" id="volumeThumb" style="left:70%"></span>
+                <input type="range" id="volume" min="0" max="100" step="1" value="70" aria-label="সাউন্ডের ভলিউম" />
+              </span>
+              <button class="btn btn-icon" data-slot="button" data-variant="outline" data-size="icon" id="volumeUp" type="button" aria-label="সাউন্ড বাড়ান">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </button>
               <span class="vol-val" id="volumeVal">70%</span>
             </span>
           </div>
@@ -527,6 +624,23 @@
         </div>
         <input id="imeInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-hidden="true" tabindex="-1" />
       </section>
+
+      <a class="promo" data-slot="card" href="https://github.com/1dev-hridoy/bangla-type/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download the Bangla Typing Extension from GitHub Releases">
+        <span class="promo-top">
+          <span class="promo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01"/><path d="M10 10h.01"/><path d="M14 10h.01"/><path d="M18 10h.01"/><path d="M6 14h.01"/><path d="M18 14h.01"/><path d="M9 14h6"/></svg>
+          </span>
+          <span class="promo-badge" data-slot="badge" data-variant="secondary">Free extension</span>
+        </span>
+        <span class="promo-title">Bangla Typing Extension</span>
+        <span class="promo-desc">No need for Avro keyboard, Bijoy keyboard or any other keyboard. Type Bangla in any input field on any site: Avro, Bijoy and Banglish modes in one extension.</span>
+        <span class="promo-modes" aria-hidden="true"><span>Avro</span><span>Bijoy</span><span>Banglish</span></span>
+        <span class="promo-cta" data-slot="button" data-variant="default">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          Download extension
+        </span>
+        <span class="promo-note">Free download from GitHub Releases</span>
+      </a>
 
       <section class="kb-card" data-slot="card" aria-label="কীবোর্ড">
         <div class="kb-head">
@@ -1910,12 +2024,24 @@
       function syncSoundUI() {
         $("soundBtn").setAttribute("aria-pressed", String(state.sound));
         $("soundBtn").dataset.state = state.sound ? "on" : "off";
-        $("volume").style.setProperty("--p", state.volume + "%");
         $("volumeWrap").classList.toggle("off", !state.sound);
         $("volume").value = state.volume;
+        $("volumeRange").style.width = state.volume + "%";
+        $("volumeThumb").style.left = state.volume + "%";
+        $("volumeDown").disabled = state.volume <= 0;
+        $("volumeUp").disabled = state.volume >= 100;
         $("volumeVal").textContent = state.volume + "%";
         applyVolume();
       }
+      function stepVolume(delta) {
+        state.volume = Math.max(0, Math.min(100, state.volume + delta));
+        state.sound = state.volume > 0;
+        syncSoundUI();
+        this.blur(); focusInput();
+        if (state.sound) { initAudio(); playKey("key", "k"); }
+      }
+      $("volumeDown").addEventListener("click", function () { stepVolume.call(this, -10); });
+      $("volumeUp").addEventListener("click", function () { stepVolume.call(this, 10); });
       $("soundBtn").addEventListener("click", function () {
         state.sound = !state.sound;
         if (state.sound && state.volume === 0) state.volume = 70;
