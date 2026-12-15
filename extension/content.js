@@ -12,7 +12,7 @@
 
   var badge = document.createElement('div');
   badge.textContent = LABELS[mode];
-  badge.title = 'Bangla Type — click to switch mode (Ctrl+.)';
+  badge.title = 'Bangla Type - click to switch mode (Ctrl+.)';
   badge.style.cssText = [
     'position:fixed', 'right:14px', 'bottom:14px', 'z-index:2147483647',
     'background:#0f6b39', 'color:#fff', 'font:600 12px/1 system-ui,sans-serif',

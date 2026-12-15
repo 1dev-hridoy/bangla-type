@@ -47,7 +47,7 @@
     "48": "icons/icon48.png"
   },
   "manifest_version": 3,
-  "name": "Bangla Type — Avro, Bijoy & Banglish",
+  "name": "Bangla Type - Avro, Bijoy & Banglish",
   "permissions": [
     "storage"
   ],

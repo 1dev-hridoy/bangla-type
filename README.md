@@ -15,7 +15,7 @@ Three modes, switchable from the popup or with `Ctrl + .` in any field:
 
 Works in any input field on any site: normal inputs, textareas, rich editors
 (Facebook, Gmail, WhatsApp Web), iframes and shadow DOM. Password and number
-fields are never touched. No network requests, no tracking — the only
+fields are never touched. No network requests, no tracking - the only
 permission used is `storage` for remembering your mode.
 
 ### Install from a release
@@ -47,6 +47,9 @@ npm install
 npm run dev
 ```
 
+Live version: https://1dev-hridoy.github.io/bangla-type/
+(deployed automatically to GitHub Pages on every push to `main`)
+
 ## Layout of this repo
 
 ```
@@ -59,4 +62,4 @@ the Bijoy fixed-layout engine, and the Banglish dictionary converter.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).

@@ -214,7 +214,7 @@ export default function App() {
     <main className="page">
       <p className="eyebrow">Typing Speed Test</p>
       <h1>বাংলা টাইপিং টেস্ট</h1>
-      <p className="subtitle">Avro phonetic ও Bijoy layout — দুটোতেই অনুশীলন করুন</p>
+      <p className="subtitle">Avro phonetic ও Bijoy layout - দুটোতেই অনুশীলন করুন</p>
 
       <div className="settings">
         <ToggleGroup
