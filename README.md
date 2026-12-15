@@ -36,16 +36,11 @@ above. There is no build step.
 
 ## Typing test
 
-A LiveChat-style speed test in React + TypeScript with shadcn-style
-components: Avro/Bijoy switchable, on-screen keyboard, mechanical key sound,
-word / sentence / conjunct / number / custom-text practice, live typed-letter
-feedback with animated line scrolling, and WPM / CPM / accuracy results.
-
-```bash
-cd typing-test
-npm install
-npm run dev
-```
+A LiveChat-style speed test with shadcn components: Avro/Bijoy switchable,
+on-screen keyboard, mechanical key sound, word / sentence / conjunct /
+number / custom-text practice, live typed-letter feedback with animated line
+scrolling, and WPM / CPM / accuracy results. It is a single self-contained
+page, no build step: open `typing-test/index.html` in a browser.
 
 Live version: https://1dev-hridoy.github.io/bangla-type/
 (deployed automatically to GitHub Pages on every push to `main`)
@@ -54,7 +49,7 @@ Live version: https://1dev-hridoy.github.io/bangla-type/
 
 ```
 extension/     Chrome extension (Manifest V3, no build step)
-typing-test/   React + Vite + TypeScript typing test
+typing-test/   Typing test web page (single file, no build step)
 ```
 
 Both share the same converter core (`core.js`): the Avro phonetic engine,

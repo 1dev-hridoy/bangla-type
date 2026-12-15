@@ -1,14 +1,1966 @@
 <!doctype html>
 <html lang="bn">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bangla Typing Test - Avro ও Bijoy</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Avro Bangla Typing Test</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      /* shadcn-style tokens, cream canvas from the reference screenshot */
+      :root {
+        --background: #f8f6ef;
+        --foreground: #111110;
+        --card: #ffffff;
+        --card-foreground: #111110;
+        --muted: #efece1;
+        --muted-foreground: #6f6c60;
+        --border: #e4e0d2;
+        --input: #ddd8c6;
+        --primary: #111110;
+        --primary-foreground: #fafaf7;
+        --accent: #e9f26b;
+        --accent-foreground: #1c2005;
+        --ring: #111110;
+        --secondary: #efece1;
+        --secondary-foreground: #111110;
+        --destructive: #dc2626;
+        --destructive-foreground: #fafaf7;
+        --popover: #ffffff;
+        --popover-foreground: #111110;
+        --radius: 0.625rem;
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --radius-xl: calc(var(--radius) + 4px);
+        --green: #15803d;
+        --green-soft: #e7f6ec;
+        --red: #dc2626;
+        --red-soft: #fdecec;
+        --shadow-sm: 0 1px 2px rgba(30, 28, 15, .05);
+        --shadow-lg: 0 24px 60px -24px rgba(30, 28, 15, .25);
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0; background: var(--background); color: var(--foreground);
+        font-family: "Hind Siliguri", "Noto Sans Bengali", "Inter", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 18px 52px; position: relative; }
+
+      /* scattered glyphs, like the reference - kept faint */
+      .glyphs { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+      .glyphs span {
+        position: absolute; font-weight: 700; color: #111110; opacity: .16;
+        animation: floaty 9s ease-in-out infinite alternate;
+      }
+      @keyframes floaty { from { transform: translateY(-4px) rotate(var(--r, 0deg)); } to { transform: translateY(6px) rotate(var(--r, 0deg)); } }
+      @media (max-width: 760px) { .glyphs span:nth-child(n+5) { display: none; } }
+
+      /* hero */
+      .hero, .stats, .type-card, .kb-card, details.cheat, footer { position: relative; z-index: 1; }
+      .hero { text-align: center; padding-top: clamp(10px, 4vw, 44px); }
+      .eyebrow {
+        font-family: "Inter", sans-serif; font-size: .82rem; font-weight: 600;
+        letter-spacing: .42em; text-transform: uppercase; margin: 0 0 14px;
+        animation: rise .7s cubic-bezier(.22,1,.36,1) both;
+      }
+      h1 {
+        margin: 0; font-weight: 700; letter-spacing: -.015em; line-height: 1.12;
+        font-size: clamp(2.3rem, 6.4vw, 4.4rem); line-height: 1.28;
+        animation: rise .7s .08s cubic-bezier(.22,1,.36,1) both;
+      }
+      .subtitle { color: var(--muted-foreground); font-size: clamp(1rem, 2.4vw, 1.15rem); margin: 14px auto 0; max-width: 640px; line-height: 1.6; animation: rise .7s .16s cubic-bezier(.22,1,.36,1) both; }
+      .subtitle code { font-family: "JetBrains Mono", monospace; font-size: .88em; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 0 6px; }
+      @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+      /* shadcn-style controls, grouped in one clean settings bar */
+      .settings {
+        display: flex; flex-wrap: wrap; gap: 14px 26px; justify-content: flex-start; align-items: flex-start;
+        margin: 30px auto 0; max-width: 980px; position: relative; z-index: 2;
+        background: var(--card); border: 1px solid var(--border); border-radius: 1.25rem;
+        box-shadow: var(--shadow-sm); padding: 16px 20px 18px;
+      }
+      .setting { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+      .setting-label {
+        font-family: "Inter", "Hind Siliguri", sans-serif; font-size: .78rem; font-weight: 600;
+        letter-spacing: .04em; color: var(--muted-foreground); line-height: 1.2;
+      }
+      .setting-row { display: flex; align-items: center; gap: 8px; }
+      .tabs {
+        display: inline-flex; align-items: center; gap: 2px;
+        background: var(--muted); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 3px;
+      }
+      .tabs button {
+        font: inherit; font-weight: 600; font-size: .93rem; cursor: pointer;
+        border: 0; background: transparent; color: var(--muted-foreground);
+        padding: 6px 13px; border-radius: calc(var(--radius) - 3px); min-height: 34px; line-height: 1.3;
+        transition: background .15s, color .15s, box-shadow .15s;
+        white-space: nowrap;
+      }
+      .tabs button:hover { color: var(--foreground); }
+      .tabs button.active { background: var(--card); color: var(--foreground); box-shadow: var(--shadow-sm); }
+      .tabs.dark button.active { background: var(--primary); color: var(--primary-foreground); }
+      .btn {
+        font: inherit; font-weight: 600; font-size: .93rem; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 7px;
+        border: 1px solid var(--input); background: var(--card); color: var(--foreground);
+        border-radius: var(--radius); padding: 7px 14px; min-height: 42px;
+        box-shadow: var(--shadow-sm); transition: background .15s, transform .05s;
+      }
+      .btn:hover { background: var(--muted); }
+      .btn:active { transform: translateY(1px); }
+      .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+      .btn.primary:hover { background: #2a2a28; }
+      .btn.accent { background: var(--accent); border-color: #d7e14e; color: var(--accent-foreground); }
+      .btn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+      /* shadcn/ui primitives - Button / ToggleGroup / Toggle / Slider / Badge /
+         Card / Dialog / Label / Textarea, mapped onto the existing look.
+         Variants: .btn = outline, .btn.primary = default, .btn.accent = secondary.
+         Toggle state is carried by [data-state="on"] + aria-pressed, as in Radix. */
+      .btn:focus-visible, .tabs button:focus-visible, summary:focus-visible,
+      input[type="range"]:focus-visible, .custom-card textarea:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+      }
+      .btn:disabled, .tabs button:disabled { opacity: .5; pointer-events: none; }
+      .btn.accent:hover { background: #dfee55; }
+      .tabs button:active { color: var(--foreground); }
+      .tabs button[data-state="on"] { background: var(--card); color: var(--foreground); box-shadow: var(--shadow-sm); }
+      .tabs.dark button[data-state="on"] { background: var(--primary); color: var(--primary-foreground); }
+      ::selection { background: var(--accent); color: var(--accent-foreground); }
+      .btn svg { width: 17px; height: 17px; flex: none; }
+      .btn .waves { opacity: 0; transition: opacity .15s; }
+      .btn[aria-pressed="true"] .waves { opacity: 1; }
+      .btn .mute-x { opacity: 1; transition: opacity .15s; }
+      .btn[aria-pressed="true"] .mute-x { opacity: 0; }
+      .volume { display: inline-flex; align-items: center; gap: 8px; transition: opacity .15s; }
+      .volume.off { opacity: .38; }
+      .volume input[type="range"] {
+        -webkit-appearance: none; appearance: none; width: 104px; height: 4px; min-height: 0;
+        border-radius: 999px; cursor: pointer; margin: 0; padding: 0; border: 0;
+        background: linear-gradient(to right, var(--foreground) var(--p, 70%), var(--input) var(--p, 70%));
+      }
+      .volume input[type="range"]::-webkit-slider-runnable-track {
+        height: 4px; border-radius: 999px; background: transparent;
+      }
+      .volume input[type="range"]::-moz-range-track {
+        height: 4px; border-radius: 999px; background: transparent;
+      }
+      .volume input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%;
+        background: var(--foreground); border: 2px solid var(--card); box-shadow: var(--shadow-sm); cursor: pointer;
+      }
+      .volume input[type="range"]::-moz-range-thumb {
+        width: 14px; height: 14px; border-radius: 50%;
+        background: var(--foreground); border: 2px solid var(--card); box-shadow: var(--shadow-sm); cursor: pointer;
+      }
+      .volume .vol-val {
+        font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--muted-foreground);
+        min-width: 2.6em; font-variant-numeric: tabular-nums;
+      }
+
+      /* custom text */
+      .custom-card {
+        display: none; max-width: 760px; margin: 14px auto 0; background: var(--card);
+        border: 1px solid var(--border); border-radius: 1rem; box-shadow: var(--shadow-sm);
+        padding: 16px; text-align: left; position: relative; z-index: 2;
+      }
+      .custom-card.show { display: block; animation: rise .4s cubic-bezier(.22,1,.36,1) both; }
+      .custom-card label { font-weight: 700; display: block; margin-bottom: 8px; }
+      .custom-card textarea {
+        width: 100%; min-height: 96px; resize: vertical; font: inherit; font-size: 1.08rem; line-height: 1.7;
+        border: 1px solid var(--input); border-radius: var(--radius); padding: 10px 12px; background: #fffef9; color: var(--foreground);
+      }
+      .custom-card textarea::placeholder { color: var(--muted-foreground); }
+      .custom-row { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+      .custom-row .note { color: var(--muted-foreground); font-size: .9rem; }
+
+      /* stat tiles - circular seconds + rounded cards, as in the screenshot */
+      .stats { display: flex; justify-content: center; gap: clamp(10px, 2.6vw, 20px); margin: 34px 0 8px; flex-wrap: wrap; position: relative; }
+      .stat { text-align: center; }
+      .stat .tile {
+        width: clamp(84px, 17vw, 112px); height: clamp(84px, 17vw, 112px);
+        display: flex; align-items: center; justify-content: center;
+        background: var(--card); border: 1px solid var(--border); border-radius: 1.35rem;
+        font-family: "Inter", sans-serif; font-weight: 800; font-size: clamp(2rem, 5.5vw, 2.9rem);
+        font-variant-numeric: tabular-nums; box-shadow: var(--shadow-sm);
+      }
+      .stat.seconds .tile {
+        border-radius: 50%; border: 2.5px solid var(--foreground); box-shadow: none;
+        background:
+          radial-gradient(circle, var(--background) 63%, transparent 64%),
+          conic-gradient(#c9d63f calc(var(--p, 1) * 1turn), transparent 0);
+      }
+      .stat.seconds.low .tile { border-color: var(--red); color: var(--red); }
+      .stat .tile.pop { animation: pop .3s cubic-bezier(.22,1,.36,1); }
+      @keyframes pop { 35% { transform: scale(1.07); } }
+      .stat .label { margin-top: 10px; font-family: "Inter", sans-serif; font-size: .9rem; color: var(--foreground); }
+      .stat .label small { display: block; color: var(--muted-foreground); font-family: "Hind Siliguri", sans-serif; font-size: .85rem; }
+
+      /* typing box */
+      .type-card {
+        position: relative; background: var(--card); border: 1px solid var(--border);
+        border-radius: 1.5rem; box-shadow: var(--shadow-lg);
+        margin: 42px auto 0; max-width: 980px;
+      }
+      .start-tab {
+        position: absolute; top: -17px; left: 50%; transform: translateX(-50%);
+        background: var(--accent); color: var(--accent-foreground);
+        font-family: "Inter", sans-serif; font-weight: 600; font-size: .95rem;
+        padding: 6px 16px; border-radius: 6px; white-space: nowrap; z-index: 3;
+        box-shadow: var(--shadow-sm);
+      }
+      .start-tab::after {
+        content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+        border: 6px solid transparent; border-top-color: var(--accent); border-bottom: 0;
+      }
+      /* fixed 3-line viewport: the inner text glides up line by line while
+         the caret glides letter by letter (monkeytype-style) */
+      .passage {
+        margin-top: 30px; padding: 0 clamp(18px, 5vw, 56px);
+        height: calc(3 * 1.95em); position: relative;
+        font-size: clamp(1.35rem, 3.8vw, 1.8rem); line-height: 1.95; font-weight: 500; text-align: center;
+      }
+      .passage .viewport {
+        height: 100%; overflow: hidden;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+      }
+      .passage .inner {
+        position: relative; will-change: transform;
+        transition: transform .38s cubic-bezier(.22,1,.36,1);
+      }
+      .passage .inner.no-anim, .passage-caret.no-anim { transition: none; }
+      .passage-caret {
+        position: absolute; left: 0; top: 0; width: 4px; height: 1.28em;
+        background: var(--foreground); border-radius: 2px; pointer-events: none; z-index: 2;
+        box-shadow: 0 0 0 1.5px var(--accent);
+        transition: transform .18s cubic-bezier(.22,1,.36,1), opacity .15s;
+        animation: blink 1.05s steps(1) infinite;
+      }
+      .passage-caret.typing { animation: none; opacity: 1; }
+      .passage-caret.hidden { opacity: 0; animation: none; }
+      .w {
+        display: inline-block; vertical-align: top; height: 1.45em; margin: .25em 0;
+        padding: 0 .18em; border-radius: .35em; color: #9a968a; white-space: nowrap;
+        transition: background .18s, box-shadow .18s;
+      }
+      .g {
+        display: inline-block; vertical-align: top; height: 1.45em; line-height: 1.45;
+        transition: color .12s ease;
+      }
+      .w.current { background: #f3f7c8; box-shadow: inset 0 -3px 0 #c9d63f; }
+      .w.current .g { color: #83806f; }
+      /* typed letters replace the target in place: bold + near-black when
+         right, bold red (showing the letter actually typed) when wrong */
+      .w.current .g.ok, .w.current .g.active, .w.current .g.bad, .w.current .g.extra { font-weight: 700; }
+      .w.current .g.ok { color: var(--foreground); text-decoration: underline solid var(--green) 3px; text-underline-offset: .14em; }
+      .w.current .g.active { color: var(--foreground); background: var(--accent); border-radius: .18em; }
+      .w.current .g.bad, .w.current .g.extra {
+        color: var(--red); text-decoration: underline wavy var(--red) 2px; text-underline-offset: .16em;
+      }
+      .w.current.bad { background: var(--red-soft); box-shadow: inset 0 -3px 0 var(--red); }
+      .w.done-ok .g { color: var(--foreground); font-weight: 700; }
+      .w.done-bad { background: var(--red-soft); }
+      .w.done-bad .g { font-weight: 700; }
+      .w.done-bad .g.ok { color: var(--foreground); }
+      .w.done-bad .g.bad, .w.done-bad .g.extra {
+        color: var(--red); text-decoration: underline wavy var(--red) 2px; text-underline-offset: .16em;
+      }
+      .type-card:focus-within { box-shadow: var(--shadow-lg), 0 0 0 2px var(--background), 0 0 0 4.5px var(--ring); }
+      .type-card:not(:focus-within) .passage-caret { opacity: .22; animation: none; }
+      .type-card:not(:focus-within) .start-tab { background: var(--primary); color: var(--primary-foreground); }
+      .type-card:not(:focus-within) .start-tab::after { border-top-color: var(--primary); }
+
+      .compose {
+        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+        margin: 10px clamp(14px, 4vw, 40px) 26px; padding: 14px 18px;
+        border: 2px solid var(--input); border-radius: 1rem; background: #fffef9; cursor: text;
+        transition: border-color .15s;
+      }
+      .type-card:focus-within .compose { border-color: var(--foreground); }
+      .compose-label {
+        font-family: "Inter", "Hind Siliguri", sans-serif; font-size: .78rem; font-weight: 700;
+        letter-spacing: .04em; color: var(--muted-foreground); margin-bottom: 2px;
+      }
+      .compose.shake { animation: shake .22s ease; }
+      @keyframes shake { 25% { transform: translateX(-4px); } 55% { transform: translateX(4px); } 80% { transform: translateX(-2px); } }
+      .typed-box { flex: 1 1 240px; min-width: 0; }
+      .typed { font-size: clamp(1.7rem, 5vw, 2.3rem); font-weight: 700; line-height: 1.35; min-height: 1.35em; word-break: break-all; color: var(--foreground); }
+      .typed .placeholder { color: var(--muted-foreground); font-weight: 500; font-size: .62em; }
+      .typed.ok { color: var(--foreground); text-decoration: underline solid var(--green) 4px; text-underline-offset: .16em; }
+      .typed.bad { color: var(--red); }
+      .caret { display: inline-block; width: 4px; height: .95em; background: var(--foreground); vertical-align: -.12em; margin-left: 4px; border-radius: 2px; box-shadow: 0 0 0 1.5px var(--accent); animation: blink 1.05s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      .raw { font-family: "JetBrains Mono", monospace; color: var(--muted-foreground); font-size: 1rem; min-height: 1.5em; margin-top: 4px; word-break: break-all; }
+      .raw b { color: var(--accent-foreground); background: var(--accent); border-radius: 6px; padding: 1px 8px; font-size: 1.08em; letter-spacing: .06em; }
+      .badge {
+        font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 1.02rem;
+        background: var(--muted); border: 1px solid var(--border); color: var(--foreground);
+        padding: 8px 14px; border-radius: 999px; white-space: nowrap; text-align: center;
+      }
+      .badge small { display: block; font-family: "Hind Siliguri", sans-serif; font-weight: 600; color: var(--muted-foreground); font-size: .72rem; }
+      .badge .done-part { opacity: .35; }
+      .badge .next-part { background: var(--accent); border-radius: 4px; padding: 0 2px; }
+
+      /* keyboard */
+      .kb-card {
+        background: var(--card); border: 1px solid var(--border); border-radius: 1.5rem;
+        box-shadow: var(--shadow-sm); margin: 20px auto 0; max-width: 980px; padding: 20px 18px 14px;
+      }
+      .kb-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+      .kb-head .title { font-weight: 700; font-size: 1.05rem; }
+      .kb-head .title span { color: var(--muted-foreground); font-weight: 500; }
+      .kb { display: flex; flex-direction: column; gap: 6px; user-select: none; -webkit-user-select: none; }
+      .kb-row { display: flex; gap: 6px; }
+      .key {
+        flex: 1 1 0; min-width: 0; height: 56px; padding: 4px 2px 3px; position: relative;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: linear-gradient(180deg, #ffffff, #faf8f0); color: var(--foreground);
+        border: 1px solid var(--input); border-bottom: 4px solid #d8d2bd; border-radius: 10px;
+        box-shadow: inset 0 1px 0 #fff, 0 1px 1px rgba(30, 28, 15, .04);
+        font: inherit; cursor: pointer; line-height: 1.12;
+        transition: transform .04s, background .08s, border-color .08s, box-shadow .08s;
+        touch-action: manipulation;
+      }
+      .key.home::after {
+        content: ""; position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%);
+        width: 14px; height: 2.5px; border-radius: 2px; background: #c9c3ab;
+      }
+      .key.home.pressed::after { background: #8a8776; }
+      .key .lat { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: clamp(.72rem, 2.2vw, .95rem); }
+      .key .bn { font-size: clamp(.72rem, 2.1vw, .95rem); color: #55534a; font-weight: 600; }
+      .key .shift-bn { position: absolute; top: 3px; right: 6px; font-size: .68rem; color: #a19d8d; font-weight: 600; }
+      .key.wide { flex-grow: 1.6; } .key.wider { flex-grow: 2.1; } .key.space { flex-grow: 6.5; }
+      .key.mod .lat { font-size: clamp(.6rem, 1.8vw, .78rem); color: var(--muted-foreground); }
+      .key.next { background: #f3f7c8; border-color: #b9c93a; box-shadow: 0 0 0 2px #c9d63f inset; }
+      .key.pressed, .key:active { transform: translateY(3px); border-bottom-width: 1px; background: var(--foreground); color: #fff; }
+      .key.pressed .bn, .key:active .bn, .key.pressed .shift-bn { color: #fff; }
+      .kb-note { color: var(--muted-foreground); font-size: .92rem; margin: 12px 4px 2px; line-height: 1.65; }
+      .kb-note code { font-family: "JetBrains Mono", monospace; background: var(--muted); border-radius: 6px; padding: 0 6px; font-size: .88em; color: var(--foreground); }
+
+      /* cheat sheet */
+      details.cheat { margin: 20px auto 0; max-width: 980px; background: var(--card); border: 1px solid var(--border); border-radius: 1.5rem; box-shadow: var(--shadow-sm); }
+      details.cheat summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; padding: 18px 24px; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+      details.cheat summary::-webkit-details-marker { display: none; }
+      details.cheat summary::after { content: "＋"; }
+      details.cheat[open ] summary::after { content: "－"; }
+      .cheat-body { padding: 0 24px 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 28px; }
+      .cheat-body h3 { margin: 0 0 8px; font-size: .98rem; }
+      .cheat-body p { margin: 0; line-height: 2.05; }
+      .cheat-body code { font-family: "JetBrains Mono", monospace; font-weight: 700; background: var(--muted); border-radius: 6px; padding: 0 6px; margin-right: 2px; font-size: .9em; white-space: nowrap; }
+      .cheat-body .ex { color: var(--muted-foreground); }
+
+      footer { color: var(--muted-foreground); font-size: .92rem; margin: 22px auto 0; max-width: 980px; line-height: 2; text-align: center; }
+      footer code {
+        font-family: "JetBrains Mono", monospace; background: var(--card); color: var(--foreground);
+        border: 1px solid var(--input); border-bottom-width: 2.5px; border-radius: 6px;
+        padding: 1px 7px; font-size: .85em; white-space: nowrap;
+      }
+
+      /* results dialog */
+      .overlay { position: fixed; inset: 0; background: rgba(20, 19, 10, .5); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 30; }
+      .overlay.show { display: flex; }
+      .dialog { background: var(--card); border: 1px solid var(--border); border-radius: 1.4rem; max-width: 540px; width: 100%; padding: 28px; box-shadow: var(--shadow-lg); max-height: calc(100dvh - 40px); overflow-y: auto; animation: rise .35s cubic-bezier(.22,1,.36,1) both; }
+      .dialog h2 { margin: 0 0 2px; font-size: 1.35rem; }
+      .dialog .desc { color: var(--muted-foreground); margin: 0; }
+      .dialog .level {
+        display: inline-block; margin-top: 12px; background: var(--accent); color: var(--accent-foreground);
+        font-weight: 700; font-size: .9rem; padding: 3px 12px; border-radius: 999px;
+      }
+      .dialog .big { font-family: "Inter", sans-serif; font-size: 3.6rem; font-weight: 800; line-height: 1.1; margin-top: 6px; }
+      .dialog .big small { font-size: 1rem; color: var(--muted-foreground); font-weight: 600; }
+      .dialog .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 4px; }
+      .dialog .cell { background: var(--muted); border-radius: 12px; padding: 10px 12px; }
+      .dialog .cell .l { color: var(--muted-foreground); font-size: .85rem; font-weight: 600; }
+      .dialog .cell .v { font-family: "Inter", sans-serif; font-weight: 800; font-size: 1.3rem; }
+      .mistakes { margin-top: 14px; }
+      .mistakes h3 { margin: 0 0 6px; font-size: 1rem; color: var(--red); }
+      .mistakes ul { margin: 0; padding: 0; list-style: none; line-height: 1.95; font-size: 1.05rem; }
+      .mistakes .typed-wrong { color: var(--red); text-decoration: line-through; }
+      .mistakes .arrow { color: var(--muted-foreground); }
+      .mistakes code { font-family: "JetBrains Mono", monospace; font-size: .85em; background: var(--muted); border-radius: 6px; padding: 0 6px; }
+      .dialog .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+      .dialog .actions .btn { flex: 1; justify-content: center; padding: 11px 16px; font-size: 1rem; }
+
+      #imeInput { position: absolute; opacity: 0; pointer-events: none; width: 10px; height: 10px; left: 0; top: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .caret, .glyphs span, .compose.shake, .stat .tile.pop { animation: none; }
+        .eyebrow, h1, .subtitle, .dialog, .custom-card.show { animation: none; }
+        .passage .inner, .passage-caret, .g, .w { transition: none; }
+        .passage-caret { animation: none; }
+      }
+      @media (max-width: 640px) {
+        .wrap { padding: 18px 10px 40px; }
+        .passage { margin-top: 26px; padding: 0 14px; }
+        .compose { margin: 8px 12px 18px; padding: 12px 14px; }
+        .kb-card { padding: 14px 8px 10px; border-radius: 1.4rem; }
+        .kb, .kb-row { gap: 4px; }
+        .key { height: 46px; border-radius: 8px; border-bottom-width: 3px; }
+        .key .bn { font-size: .66rem; }
+        .key .shift-bn { display: none; }
+        .tabs button { padding: 6px 10px; font-size: .9rem; }
+        .settings { padding: 14px 14px 16px; gap: 12px 18px; justify-content: flex-start; }
+        .volume input[type="range"] { width: 84px; }
+        .dialog .grid { grid-template-columns: repeat(3, 1fr); }
+        .stats { flex-wrap: nowrap; gap: 8px; }
+        .stat .tile { width: 20vw; height: 20vw; max-width: 84px; max-height: 84px; font-size: 1.55rem; border-radius: 1.2rem; }
+        .stat .label { font-size: .72rem; }
+        .stat .label small { font-size: .72rem; }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <main class="wrap">
+      <div class="glyphs" aria-hidden="true">
+        <span style="left:2%;top:26%;font-size:1.5rem;--r:-14deg">ক</span>
+        <span style="left:6%;top:52%;font-size:1.9rem;--r:10deg">অ</span>
+        <span style="left:1%;top:72%;font-size:1.6rem;--r:-8deg">আ</span>
+        <span style="right:3%;top:24%;font-size:1.4rem;--r:12deg">ঙ</span>
+        <span style="right:1%;top:46%;font-size:1.7rem;--r:-10deg">চ</span>
+        <span style="right:6%;top:62%;font-size:2rem;--r:6deg">জ</span>
+        <span style="right:2%;top:78%;font-size:1.5rem;--r:-16deg">ট</span>
+      </div>
+
+      <header class="hero">
+        <p class="eyebrow">Typing Speed Test</p>
+        <h1>আপনার টাইপিং দক্ষতা<br />পরীক্ষা করুন</h1>
+        <p class="subtitle" id="subtitle">অভ্র ফনেটিকে ইংরেজি অক্ষরে বাংলা লিখুন - <code>ami</code> → আমি, <code>bangla</code> → বাংলা। অথবা বিজয় লেআউট বেছে নিন।</p>
+      </header>
+
+      <div class="settings" data-slot="card">
+        <div class="setting">
+          <span class="setting-label" data-slot="label">লেআউট</span>
+          <div class="tabs dark" id="layoutTabs" data-slot="toggle-group" data-variant="default" data-size="default" role="group" aria-label="কীবোর্ড লেআউট">
+            <button type="button" data-layout="avro" class="active" data-slot="toggle-group-item" data-state="on" aria-pressed="true">অভ্র Avro</button>
+            <button type="button" data-layout="bijoy" data-slot="toggle-group-item" data-state="off" aria-pressed="false">বিজয় Bijoy</button>
+          </div>
+        </div>
+        <div class="setting">
+          <span class="setting-label" data-slot="label">অনুশীলন</span>
+          <div class="tabs" id="modeTabs" data-slot="toggle-group" data-variant="default" data-size="default" role="group" aria-label="অনুশীলনের ধরন">
+            <button type="button" data-mode="easy" class="active" data-slot="toggle-group-item" data-state="on" aria-pressed="true">শব্দ</button>
+            <button type="button" data-mode="sentence" data-slot="toggle-group-item" data-state="off" aria-pressed="false">বাক্য</button>
+            <button type="button" data-mode="hard" data-slot="toggle-group-item" data-state="off" aria-pressed="false">যুক্তাক্ষর</button>
+            <button type="button" data-mode="numbers" data-slot="toggle-group-item" data-state="off" aria-pressed="false">সংখ্যা</button>
+            <button type="button" data-mode="custom" data-slot="toggle-group-item" data-state="off" aria-pressed="false">নিজের লেখা</button>
+          </div>
+        </div>
+        <div class="setting">
+          <span class="setting-label" data-slot="label">সময়</span>
+          <div class="tabs" id="durationTabs" data-slot="toggle-group" data-variant="default" data-size="default" role="group" aria-label="সময়">
+            <button type="button" data-sec="30" data-slot="toggle-group-item" data-state="off" aria-pressed="false">30s</button>
+            <button type="button" data-sec="60" class="active" data-slot="toggle-group-item" data-state="on" aria-pressed="true">60s</button>
+            <button type="button" data-sec="120" data-slot="toggle-group-item" data-state="off" aria-pressed="false">120s</button>
+          </div>
+        </div>
+        <div class="setting">
+          <span class="setting-label" data-slot="label">মেকানিক্যাল কী সাউন্ড</span>
+          <div class="setting-row">
+            <button class="btn" data-slot="toggle" data-variant="outline" data-state="on" id="soundBtn" type="button" aria-pressed="true" aria-label="কী সাউন্ড চালু বা বন্ধ">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="mute-x" d="m16 9.5 5 5"/><path class="mute-x" d="m21 9.5-5 5"/></svg>
+              <span>সাউন্ড</span>
+            </button>
+            <span class="volume" id="volumeWrap">
+              <input type="range" data-slot="slider" style="--p:70%" id="volume" min="0" max="100" step="1" value="70" aria-label="সাউন্ডের ভলিউম" />
+              <span class="vol-val" id="volumeVal">70%</span>
+            </span>
+          </div>
+        </div>
+        <div class="setting">
+          <span class="setting-label" aria-hidden="true">&nbsp;</span>
+          <div class="setting-row">
+            <button class="btn" data-slot="toggle" data-variant="outline" data-state="on" id="hintBtn" type="button" aria-pressed="true">ইঙ্গিত</button>
+            <button class="btn primary" data-slot="button" data-variant="default" data-size="default" id="restartBtn" type="button">↻ আবার শুরু</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="custom-card" data-slot="card" id="customCard">
+        <label data-slot="label" for="customText">নিজের বাংলা লেখা বসান</label>
+        <textarea data-slot="textarea" id="customText" spellcheck="false">আমি প্রতিদিন সকালে ঘুম থেকে উঠে এক কাপ চা খাই। তারপর বই পড়ি আর কম্পিউটারে বাংলা টাইপিং অনুশীলন করি। নিয়মিত অনুশীলন করলে টাইপিংয়ের গতি ও নির্ভুলতা দুটোই বাড়ে।</textarea>
+        <div class="custom-row">
+          <button class="btn accent" data-slot="button" data-variant="secondary" data-size="default" id="customStart" type="button">এই লেখা দিয়ে শুরু করুন</button>
+          <span class="note" id="customNote"></span>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="লাইভ ফলাফল">
+        <div class="stat seconds" id="statSeconds">
+          <div class="tile" id="statTime">60</div>
+          <div class="label">seconds<small>বাকি সময়</small></div>
+        </div>
+        <div class="stat">
+          <div class="tile" id="statWpm">0</div>
+          <div class="label">words/min<small>শব্দ প্রতি মিনিট</small></div>
+        </div>
+        <div class="stat">
+          <div class="tile" id="statCpm">0</div>
+          <div class="label">chars/min<small>অক্ষর প্রতি মিনিট</small></div>
+        </div>
+        <div class="stat">
+          <div class="tile" id="statAcc">0</div>
+          <div class="label">% accuracy<small>নির্ভুলতা</small></div>
+        </div>
+      </section>
+
+      <section class="type-card" data-slot="card" id="typeCard">
+        <div class="start-tab" id="startTab">Start typing</div>
+        <div class="passage" id="passage" aria-label="টাইপ করার লেখা"><div class="viewport"><div class="inner" id="passageInner"></div></div><div class="passage-caret hidden" id="passageCaret" aria-hidden="true"></div></div>
+        <div class="compose" id="compose">
+          <div class="typed-box">
+            <div class="compose-label">আপনি টাইপ করছেন · YOU TYPED</div>
+            <div class="typed" id="typed"><span class="placeholder">কীবোর্ডে টাইপ শুরু করুন - লেখা এখানে উঠবে…</span><span class="caret"></span></div>
+            <div class="raw" id="raw"></div>
+          </div>
+          <div class="badge" data-slot="badge" data-variant="secondary" id="hint"><small>এভাবে টাইপ করুন</small><span id="hintText"></span></div>
+        </div>
+        <input id="imeInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-hidden="true" tabindex="-1" />
+      </section>
+
+      <section class="kb-card" data-slot="card" aria-label="কীবোর্ড">
+        <div class="kb-head">
+          <div class="title" id="kbTitle">অভ্র ফনেটিক <span>· সাধারণ QWERTY লেআউট</span></div>
+          <div class="tabs" id="kbHintTabs" data-slot="toggle-group" data-variant="default" data-size="default" role="group" aria-label="কী লেবেল">
+            <button type="button" data-labels="on" class="active" data-slot="toggle-group-item" data-state="on" aria-pressed="true">বাংলা লেবেল</button>
+            <button type="button" data-labels="off" data-slot="toggle-group-item" data-state="off" aria-pressed="false">লেবেল ছাড়া</button>
+          </div>
+        </div>
+        <div class="kb" id="keyboard"></div>
+        <p class="kb-note" id="kbNote"></p>
+      </section>
+
+      <details class="cheat" data-slot="card">
+        <summary id="cheatTitle">অভ্র ফনেটিক নিয়ম - এক নজরে</summary>
+        <div class="cheat-body" id="cheatBody"></div>
+      </details>
+
+      <footer>
+        Linux-এ সিস্টেম অভ্র/বিজয় চালু থাকলেও চলবে - সরাসরি বাংলা অক্ষর এলেও টেস্ট তা নিয়ে নেবে।
+        <code>Space</code> শব্দ শেষ · <code>Backspace</code> মুছুন · <code>Ctrl</code>+<code>Backspace</code> পুরো শব্দ · <code>Esc</code> আবার শুরু
+      </footer>
+    </main>
+
+    <div class="overlay" data-slot="dialog-overlay" data-state="closed" id="overlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle" aria-describedby="resDesc">
+      <div class="dialog" data-slot="dialog-content">
+        <h2 data-slot="dialog-title" id="resultTitle">ফলাফল</h2>
+        <p class="desc" data-slot="dialog-description" id="resDesc"></p>
+        <span class="level" data-slot="badge" data-variant="default" id="resLevel"></span>
+        <div class="big"><span id="resWpm">0</span> <small>words/min</small></div>
+        <div class="grid">
+          <div class="cell"><div class="l">chars/min</div><div class="v" id="resCpm">0</div></div>
+          <div class="cell"><div class="l">% accuracy</div><div class="v" id="resAcc">0</div></div>
+          <div class="cell"><div class="l">সঠিক / মোট শব্দ</div><div class="v" id="resWords">0/0</div></div>
+        </div>
+        <p class="desc" id="resBest"></p>
+        <div class="mistakes" id="mistakesBox" hidden>
+          <h3>যে শব্দগুলো ভুল হয়েছে</h3>
+          <ul id="mistakesList"></ul>
+        </div>
+        <div class="actions">
+          <button class="btn primary" data-slot="button" data-variant="default" data-size="default" id="againBtn" type="button">একই লেখা আবার</button>
+          <button class="btn accent" data-slot="button" data-variant="secondary" data-size="default" id="newBtn" type="button">নতুন লেখা</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+            /* ================= Avro phonetic parser ================= */
+      // PARSER START
+      var VOWELS = {
+        OI: ["ঐ", "ৈ"], OU: ["ঔ", "ৌ"], ee: ["ঈ", "ী"], oo: ["উ", "ু"], aa: ["আ", "া"], rri: ["ঋ", "ৃ"],
+        o: ["অ", ""], a: ["আ", "া"], A: ["আ", "া"], i: ["ই", "ি"], I: ["ঈ", "ী"],
+        u: ["উ", "ু"], U: ["ঊ", "ূ"], e: ["এ", "ে"], E: ["এ", "ে"], O: ["ও", "ো"]
+      };
+      var CONSONANTS = {
+        kkh: "ক্ষ", kSh: "ক্ষ", ksh: "ক্ষ", chh: "ছ",
+        kh: "খ", gh: "ঘ", Ng: "ঙ", NG: "ঞ", ch: "ছ", jh: "ঝ",
+        Th: "ঠ", TH: "ঠ", Dh: "ঢ", DH: "ঢ", th: "থ", dh: "ধ",
+        ph: "ফ", bh: "ভ", sh: "শ", Sh: "ষ", SH: "ষ", Rh: "ঢ়",
+        k: "ক", K: "ক", g: "গ", G: "গ", c: "চ", C: "চ", j: "জ", J: "জ",
+        T: "ট", D: "ড", N: "ণ", t: "ত", d: "দ", n: "ন", p: "প", P: "প",
+        f: "ফ", F: "ফ", b: "ব", B: "ব", v: "ভ", V: "ভ", m: "ম", M: "ম",
+        z: "য", r: "র", l: "ল", L: "ল", S: "শ", s: "স", h: "হ", H: "হ",
+        R: "ড়", x: "ক্স", X: "ক্স"
+      };
+      var BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+      var TOKENS = Object.keys(VOWELS).concat(Object.keys(CONSONANTS))
+        .sort(function (a, b) { return b.length - a.length; });
+
+      function avroToBangla(input) {
+        var out = "";
+        // prev: start | cons (bare consonant) | kar (consonant+vowel sign) |
+        //       vowel (independent) | y (য়) | sign | hasant | break | other
+        var prev = "start";
+        var i = 0;
+        while (i < input.length) {
+          var rest = input.slice(i);
+          var ch = input[i];
+
+          if (rest.indexOf("t``") === 0) { out += "ৎ"; prev = "sign"; i += 3; continue; }
+          if (rest.indexOf(",,") === 0) { out += "্‌"; prev = "hasant"; i += 2; continue; }
+          if (rest.indexOf(".`") === 0) { out += "."; prev = "other"; i += 2; continue; }
+          if (rest.indexOf("..") === 0) { out += "."; prev = "other"; i += 2; continue; }
+          if (rest.indexOf("qq") === 0) { out += "ঁ"; prev = "sign"; i += 2; continue; }
+          if (rest.indexOf("ng") === 0) { out += "ং"; prev = "sign"; i += 2; continue; }
+          if (rest.indexOf("rr") === 0 && rest.indexOf("rri") !== 0) {
+            out += "র্"; prev = "hasant"; i += 2; continue;
+          }
+          if (ch === "`") { prev = "break"; i += 1; continue; }
+          if (ch >= "0" && ch <= "9") { out += BN_DIGITS[+ch]; prev = "other"; i += 1; continue; }
+          if (ch === ".") { out += "।"; prev = "other"; i += 1; continue; }
+          if (ch === ":") { out += "ঃ"; prev = "sign"; i += 1; continue; }
+          if (ch === "^") { out += "ঁ"; prev = "sign"; i += 1; continue; }
+          if (ch === "$") { out += "৳"; prev = "other"; i += 1; continue; }
+
+          if (ch === "y" || ch === "Y") {
+            if (prev === "cons" || prev === "y") { out += "্য"; prev = "cons"; }
+            else if (prev === "hasant") { out += "য"; prev = "cons"; }
+            else { out += "য়"; prev = "y"; }
+            i += 1; continue;
+          }
+          if (ch === "w" || ch === "W") {
+            if (prev === "cons") { out += "্ব"; prev = "cons"; }
+            else if (prev === "hasant") { out += "ব"; prev = "cons"; }
+            else { out += "ওয়"; prev = "y"; }
+            i += 1; continue;
+          }
+          if (ch === "Z") {
+            if (prev === "cons") { out += "্য"; } else { out += "য"; }
+            prev = "cons"; i += 1; continue;
+          }
+
+          var matched = null;
+          for (var t = 0; t < TOKENS.length; t++) {
+            if (rest.indexOf(TOKENS[t]) === 0) { matched = TOKENS[t]; break; }
+          }
+          if (matched && VOWELS[matched]) {
+            if (prev === "cons" || prev === "y") { out += VOWELS[matched][1]; prev = "kar"; }
+            else if (matched === "o" && (prev === "kar" || prev === "vowel")) { out += "ও"; prev = "vowel"; }
+            else { out += VOWELS[matched][0]; prev = "vowel"; }
+            i += matched.length; continue;
+          }
+          if (matched && CONSONANTS[matched]) {
+            if (prev === "cons") out += "্";
+            out += CONSONANTS[matched];
+            prev = "cons";
+            i += matched.length; continue;
+          }
+          out += ch; prev = "other"; i += 1;
+        }
+        return out;
+      }
+      // PARSER END
+
+            /* ================= word data ================= */
+      // DATA START
+      var EASY = ("আমি=ami তুমি=tumi সে=se আমরা=am`ra তারা=tara বাংলা=bangla ভালো=bhalO কেমন=kemon আজ=aj কাল=kal " +
+        "দিন=din রাত=rat সকাল=sokal বিকাল=bikal বই=boi খাতা=khata কলম=kolom স্কুল=skul বন্ধু=bondhu মা=ma " +
+        "বাবা=baba ভাই=bhai বোন=bOn ঘর=ghor বাড়ি=baRi রাস্তা=rasta শহর=shohor গ্রাম=gram দেশ=desh মানুষ=manuSh " +
+        "কাজ=kaj খাবার=khabar পানি=pani চা=ca ভাত=bhat মাছ=mach ফল=phol ফুল=phul গাছ=gach নদী=nodI " +
+        "আকাশ=akash বাতাস=batas রোদ=rOd সময়=somoy এখন=ekhon পরে=pore আগে=age সবাই=sobai অনেক=onek একটু=ek`Tu " +
+        "খুব=khub বড়=boRo ছোট=chOTo নতুন=notun পুরনো=puronO সুন্দর=sundor মিষ্টি=miShTi গরম=gorom ঠান্ডা=ThanDa কোথায়=kOthay " +
+        "কখন=kokhon কেন=keno কী=kI না=na ধন্যবাদ=dhonyobad ভালোবাসা=bhalObasa বাংলাদেশ=bangladesh ঢাকা=Dhaka খুলনা=khul`na সিলেট=sileT " +
+        "বরিশাল=borishal কুমিল্লা=kumilla রাজশাহী=raj`shahI গান=gan গল্প=golpo ছবি=chobi কথা=kotha নাম=nam হাত=hat চোখ=cOkh " +
+        "মন=mon প্রাণ=praN আলো=alO অন্ধকার=ondhokar সত্য=sotyo মিথ্যা=mithya সহজ=sohoj কঠিন=koThin দ্রুত=druto ধীরে=dhIre").split(" ");
+
+      var HARD = ("বিদ্যালয়=bidyaloy বিশ্ববিদ্যালয়=bishwobidyaloy শিক্ষা=shikSha পরীক্ষা=porIkSha অভ্যাস=obhyas কর্ম=korrmo ধর্ম=dhorrmo স্বাস্থ্য=swasthyo " +
+        "প্রযুক্তি=prozukti কম্পিউটার=kompiuTar ইন্টারনেট=inTar`neT মোবাইল=mObail কীবোর্ড=kIbOrD টাইপিং=Taiping অভ্র=obhro যুক্তাক্ষর=zuktakShor " +
+        "প্রশ্ন=proshno উত্তর=uttor চেষ্টা=ceShTa সৃষ্টি=srriShTi দৃষ্টি=drriShTi কৃষি=krriShi প্রকৃতি=prokrriti ঐতিহ্য=OItihyo ঔষধ=OUShodh " +
+        "বৈশাখ=bOIshakh চৈত্র=cOItro মৌমাছি=mOUmachi কৌশল=kOUshol জ্ঞান=jNGan বিজ্ঞান=bijNGan ক্ষমা=kShoma লক্ষ্য=lokShyo অক্ষর=okShor " +
+        "স্বপ্ন=swopno ব্যস্ত=byosto শ্রেণি=shreNi দ্বিতীয়=dwitIy প্রথম=prothom তৃতীয়=trritIy সম্পর্ক=somporrko অর্থ=orrtho বর্ষা=borrSha " +
+        "কার্য=karry সূর্য=sUrry আশ্চর্য=ashcorry উজ্জ্বল=ujjwol স্বতন্ত্র=swotontro মন্ত্রী=montrI যন্ত্র=zontro ছাত্র=chatro পত্র=potro " +
+        "কেন্দ্র=kendro চন্দ্র=condro সমুদ্র=somudro নক্ষত্র=nokShotro বস্তু=bostu বন্ধন=bondhon সন্ধ্যা=sondhya সাধারণ=sadharoN গুরুত্ব=gurutwo " +
+        "দায়িত্ব=dayitwo ব্যক্তি=byokti শক্তি=shokti মুক্তি=mukti যুক্তি=zukti বুদ্ধি=buddhi সিদ্ধান্ত=siddhanto প্রস্তুত=prostut বৃষ্টি=brriShTi " +
+        "মাতৃভাষা=matrribhaSha পরিশ্রম=porishrom সাফল্য=sapholyo চট্টগ্রাম=coTTogram ২০২৬=2026 ১৯৭১=1971 ২১=21 ১০০=100").split(" ");
+
+      var SENTENCES = [
+        "আমি=ami প্রতিদিন=protidin সকালে=sokale ঘুম=ghum থেকে=theke উঠি=uThi",
+        "বাংলা=bangla আমার=amar মাতৃভাষা=matrribhaSha আমি=ami বাংলায়=banglay কথা=kotha বলি=boli",
+        "আজ=aj আকাশে=akashe অনেক=onek মেঘ=megh বৃষ্টি=brriShTi হতে=hote পারে=pare",
+        "সে=se বই=boi পড়তে=poR`te খুব=khub ভালোবাসে=bhalObase",
+        "আমরা=am`ra সবাই=sobai মিলে=mile কাজ=kaj করলে=kor`le সফল=sophol হব=hobo",
+        "ঢাকা=Dhaka বাংলাদেশের=bangladesher রাজধানী=raj`dhanI ও=O বড়=boRo শহর=shohor",
+        "সময়ের=somoyer কাজ=kaj সময়ে=somoye করা=kora উচিত=ucit",
+        "মা=ma আমার=amar জন্য=jonyo ভাত=bhat রান্না=ranna করেছেন=korechen",
+        "ছোটবেলা=chOTobela থেকে=theke আমি=ami গান=gan শুনতে=shun`te ভালোবাসি=bhalObasi",
+        "পরিশ্রম=porishrom ছাড়া=chaRa সাফল্য=sapholyo আসে=ase না=na",
+        "নদীর=nodIr পানি=pani খুব=khub ঠান্ডা=ThanDa ও=O পরিষ্কার=poriShkar",
+        "তুমি=tumi কি=ki আগামীকাল=agamIkal আমাদের=amader বাড়িতে=baRite আসবে=as`be",
+        "ভালো=bhalO করে=kore পড়লে=poR`le পরীক্ষায়=porIkShay ভালো=bhalO ফল=phol হবে=hobe",
+        "আমাদের=amader দেশের=desher মানুষ=manuSh খুব=khub পরিশ্রমী=porishromI"
+      ].map(function (s) { return s.split(" "); });
+
+      // Expanded pools. Plain Bangla words: keystroke hints are generated by
+      // avroKeysFor / bijoyKeysFor and verified to round-trip in both layouts.
+      // Words whose natural spelling needs an explicit Avro form carry "=keys".
+      EASY = EASY.concat((
+        // pronouns, question words, connectors, adverbs
+        "আপনি তিনি তোমরা=tOm`ra আপনারা এটা ওটা সেটা এই সেই কোনো কিছু কেউ কে কাকে কার কারা কত কয়টি হ্যাঁ এবং কিন্তু তবে যদি তাহলে কারণ জন্য থেকে পর্যন্ত মধ্যে উপর নিচে সামনে পিছনে পাশে কাছে দূরে ভিতরে বাইরে তখন গতকাল আগামীকাল দুপুরে বিকালে রাতে প্রতিদিন সবসময় কখনো ইতিমধ্যে আবার শুধু মাত্র প্রায় বেশি কম অল্প পুরো আধা একসঙ্গে সঙ্গে নিজে নিজের সবার সবাইকে " +
+        // everyday verbs
+        "করা করি করো করে করেন করব করছি করেছি হওয়া=howa হয় হচ্ছে হবে ছিল আছে নেই যাওয়া=zawa যাই যাও যায় যাব আসা আসি আসো আসে আসব খাওয়া=khawa খাই খাও খায় খাব দেখা দেখি দেখো দেখে শোনা শুনি শুনো শোনে বলা বলি বলো বলে বলেন পড়া পড়ি পড়ো পড়ে লেখা লিখি লেখো লেখে শেখা শিখি শেখো শেখে জানা জানি জানো জানে বোঝা বুঝি বোঝো বোঝে চাওয়া=cawa চাই চাও চায় পাওয়া=pawa পাই পাও পায় দেওয়া=dewa দিই দাও দেয় নেওয়া=newa নিই নাও নেয় থাকা থাকি থাকো থাকে বসা বসি বসো বসে ওঠা উঠি ওঠো ওঠে ঘুমানো ঘুমাই ঘুমাও ঘুমায় হাঁটা হাঁটি হাঁটো হাঁটে দৌড়ানো খেলা খেলি খেলো খেলে হাসা হাসি হাসো হাসে কাঁদা কাঁদি কাঁদো কাঁদে ভাবা ভাবি ভাবো ভাবে পছন্দ কেনা কিনি বেচা বিক্রি রান্না ধোয়া পরিষ্কার সাহায্য শুরু শেষ থামা চলা ফেরা ঢোকা বেরোনো মেলা দেখানো শেখানো বোঝানো পাঠানো আনা নিয়ে দিয়ে হয়ে গিয়ে এসে বসে উঠে লাগে লাগবে দরকার উচিত পারি পারো পারে পারব চেষ্টা " +
+        // family and people
+        "দাদা দাদি নানা নানি চাচা চাচি মামা মামি খালা খালু ফুফু ফুফা ছেলে মেয়ে শিশু বাচ্চা যুবক যুবতী বৃদ্ধ বৃদ্ধা বান্ধবী শিক্ষক শিক্ষিকা ছাত্র ছাত্রী ডাক্তার নার্স কৃষক শ্রমিক ব্যবসায়ী লেখক কবি শিল্পী গায়ক গায়িকা নেতা মন্ত্রী রাজা রানি সৈনিক পুলিশ বিচারক উকিল ইঞ্জিনিয়ার মহিলা পুরুষ অতিথি প্রতিবেশী আত্মীয় স্বামী স্ত্রী পরিবার সংসার চালক রোগী পাঠক দর্শক " +
+        // body and health
+        "মাথা মুখ কান নাক দাঁত জিভ গলা ঘাড় কাঁধ বাহু আঙুল বুক পেট পিঠ পা হাঁটু চুল ত্বক রক্ত হাড় শরীর অসুখ জ্বর ব্যথা ওষুধ চিকিৎসা সুস্থ অসুস্থ দুর্বল আরাম ক্লান্ত " +
+        // food and home
+        "রুটি ডাল তরকারি মাংস ডিম দুধ দই চিনি লবণ তেল ঘি মসলা পেঁয়াজ রসুন আদা মরিচ হলুদ চাল আটা ময়দা সবজি আম কলা আপেল কমলা আঙুর লিচু কাঁঠাল পেয়ারা নারকেল খেজুর বাদাম রান্নাঘর বিছানা চেয়ার টেবিল দরজা জানালা দেয়াল ছাদ মেঝে সিঁড়ি বারান্দা উঠান বাগান পুকুর সাগর পাহাড় বন মাঠ ক্ষেত সেতু বাজার দোকান হাট অফিস কলেজ হাসপাতাল ব্যাংক ডাকঘর থানা মসজিদ মন্দির গির্জা রাজধানী জেলা উপজেলা বিভাগ সীমান্ত দ্বীপ চর " +
+        // nature, weather, colours, animals
+        "মেঘ ঝড় বন্যা খরা শীত বসন্ত গ্রীষ্ম শরৎ হেমন্ত চাঁদ তারা গ্রহ পৃথিবী মাটি আগুন ধোঁয়া ছায়া রং লাল নীল সবুজ সাদা কালো গোলাপি বেগুনি বাদামি সোনালি রুপালি পাতা শিকড় বীজ ঘাস বাঁশ কাঠ প্রাণী গরু ছাগল ভেড়া মহিষ ঘোড়া কুকুর বিড়াল পাখি মুরগি হাঁস পায়রা কাক চড়ুই সিংহ বাঘ হাতি হরিণ সাপ ব্যাঙ প্রজাপতি পিঁপড়া মাকড়সা কুয়াশা " +
+        // time: days, months, seasons
+        "দুপুর সন্ধ্যা মধ্যরাত সপ্তাহ মাস বছর যুগ শতাব্দী তারিখ ঘণ্টা মিনিট সেকেন্ড মুহূর্ত আজকাল সারাদিন সারারাত সোমবার মঙ্গলবার বুধবার বৃহস্পতিবার শুক্রবার শনিবার রবিবার জানুয়ারি ফেব্রুয়ারি মার্চ এপ্রিল মে জুন জুলাই আগস্ট সেপ্টেম্বর অক্টোবর নভেম্বর ডিসেম্বর জ্যৈষ্ঠ আষাঢ় শ্রাবণ ভাদ্র আশ্বিন কার্তিক অগ্রহায়ণ পৌষ মাঘ ফাল্গুন ঋতু " +
+        // study, work, money, tech, daily objects
+        "পেনসিল কাগজ চিঠি খবর পত্রিকা কবিতা উপন্যাস নাটক সিনেমা পড়াশোনা বিদ্যা ফলাফল নম্বর ক্লাস পাঠ অধ্যায় সমস্যা সমাধান চাকরি ব্যবসা বেতন টাকা পয়সা দাম খরচ লাভ ক্ষতি ঋণ সঞ্চয় বাজেট হিসাব কার্ড ল্যাপটপ ওয়েবসাইট প্রোগ্রাম কোড ডিজাইন ওয়েব সার্ভার পাসওয়ার্ড ইমেইল বার্তা ফোন ঠিকানা মানচিত্র ভিডিও=bhiDi`O ক্যামেরা ঘড়ি চশমা ব্যাগ জামা প্যান্ট শার্ট জুতা স্যান্ডেল টুপি শাড়ি পাঞ্জাবি লুঙ্গি গেঞ্জি মোজা রুমাল ছাতা চাবি তালা আয়না সাবান শ্যাম্পু ব্রাশ টুথপেস্ট " +
+        // adjectives and feelings
+        "খারাপ কুৎসিত লম্বা খাটো মোটা চিকন ভারী হালকা শক্ত নরম ভেজা শুকনো নোংরা তাজা বাসি টক ঝাল তিতা নোনতা ধীর তাড়াতাড়ি আস্তে জোরে চুপ খুশি দুঃখ সুখ শান্তি রাগ ভয় সাহস আশা ইচ্ছা ঘৃণা আনন্দ কষ্ট মুক্ত বন্দি ধনী গরিব বিখ্যাত অজানা পরিচিত অপরিচিত গুরুত্বপূর্ণ প্রয়োজনীয় দরকারি জরুরি সম্ভব অসম্ভব নিশ্চিত হয়তো অবশ্যই সত্যিই বুদ্ধিমান বোকা চালাক সৎ মিথ্যাবাদী দয়ালু নিষ্ঠুর ভদ্র অভদ্র পরিশ্রমী অলস শক্তিশালী " +
+        // places: Bangladesh and the world
+        "রংপুর ময়মনসিংহ নারায়ণগঞ্জ গাজীপুর কক্সবাজার সেন্টমার্টিন সুন্দরবন পদ্মা মেঘনা যমুনা ব্রহ্মপুত্র কর্ণফুলী ভারত পাকিস্তান নেপাল ভুটান মিয়ানমার চীন জাপান আমেরিকা ইংল্যান্ড কানাডা অস্ট্রেলিয়া সৌদি মালয়েশিয়া সিঙ্গাপুর"
+      ).split(" "));
+
+      HARD = HARD.concat((
+        "অভিজ্ঞতা অভিজ্ঞ বিশেষজ্ঞ প্রতিষ্ঠান প্রতিষ্ঠা সংস্থা সংগঠন আন্দোলন সংগ্রাম স্বাধীনতা গণতন্ত্র সংবিধান সরকার মন্ত্রণালয় প্রশাসন নির্বাচন প্রার্থী ভোটার রাজনীতি অর্থনীতি সমাজ সংস্কৃতি সভ্যতা উন্নয়ন উন্নতি অগ্রগতি প্রতিযোগিতা প্রতিযোগী বিজয়ী পরাজয় ব্যর্থতা চ্যালেঞ্জ প্রচেষ্টা উদ্যোগ উদ্যোক্তা শিল্প শিল্পী কারখানা উৎপাদন রপ্তানি আমদানি বাণিজ্য কৃষক ফসল সার সেচ জমি ভূমি সম্পত্তি সম্পদ বিনিয়োগ মুনাফা লোকসান কর শুল্ক ভ্যাট আয়কর " +
+        "শিক্ষার্থী অধ্যাপক গবেষণা গবেষক বিজ্ঞানী প্রকৌশলী চিকিৎসক সাংবাদিক সংবাদ সংবাদপত্র সম্পাদক প্রকাশক পাঠক দর্শক শ্রোতা অভিনেতা অভিনেত্রী পরিচালক প্রযোজক সঙ্গীত সুর তাল ছন্দ সাহিত্য গল্পকার নাট্যকার " +
+        "মহাকাশ উপগ্রহ কৃত্রিম বুদ্ধিমত্তা রোবট স্মার্টফোন হার্ডওয়্যার ডেটাবেস নেটওয়ার্ক ক্লাউড নিরাপত্তা গোপনীয়তা ব্যবহারকারী রোগ সংক্রমণ ভাইরাস ব্যাকটেরিয়া টিকা প্রতিষেধক অস্ত্রোপচার পুষ্টি ভিটামিন প্রোটিন ক্যালসিয়াম ব্যায়াম যোগব্যায়াম ধ্যান মানসিক উদ্বেগ হতাশা আত্মবিশ্বাস আত্মসম্মান " +
+        "পরিবেশ জলবায়ু দূষণ বর্জ্য পুনর্ব্যবহার বনায়ন বৃক্ষরোপণ জীববৈচিত্র্য প্রাকৃতিক দুর্যোগ ভূমিকম্প ঘূর্ণিঝড় তাপমাত্রা আর্দ্রতা দীক্ষা ভিক্ষা রক্ষা সাক্ষাৎ প্রত্যক্ষ পরোক্ষ আকাঙ্ক্ষা জিজ্ঞাসা অজ্ঞ বিজ্ঞ প্রজ্ঞা সংজ্ঞা হৃদয় কৃতজ্ঞ মৃত্যু জন্ম বর্ণ স্বর্ণ পূর্ণ শূন্য ধন্য গণ্য মান্য পণ্য অরণ্য লাবণ্য " +
+        "স্তব্ধ স্তম্ভ স্তর স্থান স্থির স্থায়ী অস্থির ব্যবস্থা অবস্থা দ্বন্দ্ব দ্বিধা দ্বার অদ্বিতীয় ত্রিভুজ ত্রুটি ত্রাণ মিত্র শত্রু চরিত্র পবিত্র বিচিত্র সর্বত্র প্রশংসা প্রশিক্ষণ প্রশ্নপত্র স্বাধীন স্বেচ্ছা সন্ধি অন্ধ গন্ধ মন্দ অন্তর অন্তত অন্তিম সন্তান সন্তুষ্ট সন্তোষ মন্তব্য গন্তব্য কর্তব্য কর্তা কর্তৃপক্ষ পিতৃভূমি কৃতিত্ব নেতৃত্ব ব্যক্তিত্ব সত্যতা বাস্তবতা স্বাভাবিক অস্বাভাবিক সামাজিক রাজনৈতিক অর্থনৈতিক সাংস্কৃতিক ঐতিহাসিক ভৌগোলিক বৈজ্ঞানিক প্রযুক্তিগত"
+      ).split(" "));
+
+      SENTENCES = SENTENCES.concat([
+        "আমি প্রতিদিন সকালে উঠে হাঁটতে যাই",
+        "বাংলা ভাষা আমাদের গর্ব আর ভালোবাসা",
+        "শিক্ষা মানুষের জীবন বদলে দিতে পারে",
+        "সত্য কথা বলা সবসময় সহজ নয়",
+        "বন্ধুরা মিলে আমরা বই পড়ি আর গল্প করি",
+        "ঢাকার রাস্তায় প্রতিদিন অনেক যানজট হয়",
+        "গ্রামের মানুষ খুব সহজ সরল জীবন যাপন করে",
+        "নদীর ধারে বসে সূর্যাস্ত দেখতে ভালো লাগে",
+        "মা প্রতিদিন আমাদের জন্য সুস্বাদু খাবার রান্না করেন",
+        "বাবা অফিস থেকে ফিরে আমাদের সঙ্গে গল্প করেন",
+        "ছোট ভাই স্কুলে যেতে খুব পছন্দ করে",
+        "বোন প্রতিদিন সন্ধ্যায় গান অনুশীলন করে",
+        "পরীক্ষার আগে মন দিয়ে পড়া উচিত",
+        "সময় নষ্ট না করে কাজে মন দাও",
+        "প্রতিদিন একটু একটু করে শিখলেই সাফল্য আসবে",
+        "ভালো বন্ধু জীবনের বড় সম্পদ",
+        "গাছ লাগালে পরিবেশ সুন্দর থাকে",
+        "পানি অপচয় করা ঠিক নয়",
+        "স্বাস্থ্য ভালো রাখতে ব্যায়াম করা দরকার",
+        "বই পড়লে জ্ঞান বাড়ে আর মন ভালো থাকে",
+        "আমাদের দেশে ছয়টি ঋতু আছে",
+        "বর্ষাকালে নদীতে অনেক পানি থাকে",
+        "শীতকালে সকালে কুয়াশা পড়ে",
+        "গরমকালে ঠান্ডা পানি খেতে ভালো লাগে",
+        "তুমি কি আমার সঙ্গে বাজারে যাবে",
+        "আগামী সপ্তাহে আমরা গ্রামে বেড়াতে যাব",
+        "সে প্রতিদিন বাসে করে অফিসে যায়",
+        "রিকশা চালক কষ্ট করে জীবিকা চালান",
+        "কৃষক মাঠে ফসল ফলান আর আমরা খাই",
+        "শিক্ষক ছাত্রদের মন দিয়ে পড়ান",
+        "ডাক্তার রোগীকে ওষুধ খেতে বলেন",
+        "মোবাইল ফোন এখন সবার হাতে হাতে",
+        "ইন্টারনেটে আমরা অনেক কিছু শিখতে পারি",
+        "কম্পিউটারে বাংলা টাইপ করা এখন সহজ",
+        "নিয়মিত অনুশীলন করলে গতি বাড়বেই",
+        "ভুল হলে থামবে না আবার চেষ্টা করবে",
+        "আজকের দিনটা খুব সুন্দর ছিল",
+        "কাল সকালে আমরা একসঙ্গে নাশতা করব",
+        "চা খেতে খেতে আমরা গল্প করছিলাম",
+        "বৃষ্টি নামলে ছাতা নিয়ে বের হতে হয়",
+        "সূর্য উঠলে পাখিরা গান গায়",
+        "রাতে আকাশে তারা জ্বলে আর চাঁদ হাসে",
+        "আমার প্রিয় খাবার ভাত আর মাছের ঝোল",
+        "ঢাকাই জামদানি সারা বিশ্বে বিখ্যাত",
+        "একুশে ফেব্রুয়ারি আমাদের ভাষা দিবস",
+        "ষোলই ডিসেম্বর আমাদের বিজয় দিবস",
+        "ছাব্বিশে মার্চ স্বাধীনতা দিবস",
+        "পহেলা বৈশাখ বাঙালির নববর্ষ",
+        "ঈদের দিন সবাই নতুন জামা পরে",
+        "পূজার সময় ঢাক বাজে আর আলো জ্বলে",
+        "মানুষ মানুষের জন্য এই কথাটি সত্য",
+        "পরিশ্রম আর ধৈর্য থাকলে সাফল্য আসবেই",
+        "নিজের কাজ নিজে করাই ভালো",
+        "সবার সঙ্গে ভালো ব্যবহার করা উচিত",
+        "ছোটদের স্নেহ আর বড়দের সম্মান করা উচিত",
+        "পরিবেশ রক্ষা করা আমাদের সবার দায়িত্ব",
+        "গাছ আমাদের অক্সিজেন দেয় আর ছায়া দেয়",
+        "বইয়ের পাতায় পাতায় নতুন জগৎ",
+        "গল্প শুনতে শুনতে ঘুম পেয়ে গেল",
+        "আমি বাংলায় গান গাই আমি বাংলায় কথা বলি"
+      ].map(function (s) { return s.split(" "); }));
+
+      // Numbers & punctuation tokens (random numbers are generated per test too)
+      var NUMBER_TOKENS = ("কী? কেমন? কোথায়? কখন? কেন? সত্যি! বাহ! আরে! হ্যালো, আচ্ছা, ধন্যবাদ! ভালো। ঢাকা। বাংলা, " +
+        "১ম ২য় ৩য় ১০টা ৫টা ৭টা ১০০% ৫০% ২৫% ৳৫০০ ৳১০০ ৳১০০০ ২০২৬ ১৯৭১ ২১ ১০০ ৫০০ ১০০০").split(" ");
+      // DATA END
+
+            /* ================= Bijoy (Unicode) layout ================= */
+      // BIJOY START
+      var BIJOY_MAP = {
+        q: "ঙ", Q: "ং", w: "য", W: "য়", e: "ড", E: "ঢ", r: "প", R: "ফ",
+        t: "ট", T: "ঠ", y: "চ", Y: "ছ", u: "জ", U: "ঝ", i: "হ", I: "ঞ",
+        o: "গ", O: "ঘ", p: "ড়", P: "ঢ়",
+        a: "ৃ", A: "র্", s: "ু", S: "ূ", d: "ি", D: "ী", f: "া", F: "অ",
+        g: "্", G: "।", h: "ব", H: "ভ", j: "ক", J: "খ", k: "ত", K: "থ",
+        l: "দ", L: "ধ",
+        z: "্র", Z: "্য", x: "ও", X: "ৗ", c: "ে", C: "ৈ",
+        v: "র", V: "ল", b: "ন", B: "ণ", n: "স", N: "ষ", m: "ম", M: "শ",
+        "\\": "ৎ", "|": "ঃ", "&": "ঁ", "$": "৳"
+      };
+      var BIJOY_CONS = "qwe rtyuio phjkl vb nm".replace(/ /g, "") +
+        "WERTYUIOPHJKL VBNM".replace(/ /g, "");
+      function isBijoyCons(ch) { return BIJOY_CONS.indexOf(ch) >= 0; }
+
+      // keystroke sequence (visual order) -> Unicode Bangla
+      function bijoyToBangla(keys) {
+        var out = "";
+        var i = 0;
+        function parseCluster() {
+          // returns {text, last} or null; consumes consonant cluster at i
+          if (i >= keys.length || !isBijoyCons(keys[i])) return null;
+          var text = BIJOY_MAP[keys[i]]; i++;
+          while (i < keys.length) {
+            if (keys[i] === "g" && i + 1 < keys.length && isBijoyCons(keys[i + 1])) {
+              text += "্" + BIJOY_MAP[keys[i + 1]]; i += 2;
+            } else if (keys[i] === "z" || keys[i] === "Z") {
+              text += BIJOY_MAP[keys[i]]; i++;
+            } else break;
+          }
+          return text;
+        }
+        while (i < keys.length) {
+          var ch = keys[i];
+          // g + vowel-sign key = independent vowel
+          if (ch === "g" && i + 1 < keys.length && "fdDsSacCXxF".indexOf(keys[i + 1]) >= 0) {
+            var vmap = { f: "আ", d: "ই", D: "ঈ", s: "উ", S: "ঊ", a: "ঋ", c: "এ", C: "ঐ", X: "ঔ", x: "ও", F: "অ" };
+            out += vmap[keys[i + 1]]; i += 2; continue;
+          }
+          // pre-base vowel signs ি ে ৈ typed before the cluster
+          if (ch === "d" || ch === "c" || ch === "C") {
+            var save = i; i++;
+            var cluster = parseCluster();
+            if (cluster === null) { out += BIJOY_MAP[ch]; continue; }
+            var kar = BIJOY_MAP[ch];
+            var reph = false;
+            if (keys[i] === "A") { reph = true; i++; }
+            if (ch === "c" && keys[i] === "f") { kar = "ো"; i++; }
+            else if (ch === "c" && keys[i] === "X") { kar = "ৌ"; i++; }
+            out += (reph ? "র্" : "") + cluster + kar;
+            continue;
+          }
+          if (isBijoyCons(ch)) {
+            var cl = parseCluster();
+            var reph2 = false;
+            if (keys[i] === "A") { reph2 = true; i++; }
+            out += (reph2 ? "র্" : "") + cl;
+            continue;
+          }
+          if (ch >= "0" && ch <= "9") { out += BN_DIGITS[+ch]; i++; continue; }
+          if (BIJOY_MAP[ch]) { out += BIJOY_MAP[ch]; i++; continue; }
+          out += ch; i++;
+        }
+        return out;
+      }
+
+      /* ---- Bangla word -> keystrokes (for hints), both layouts ---- */
+      var CONS_KEY_BIJOY = {
+        "ক": "j", "খ": "J", "গ": "o", "ঘ": "O", "ঙ": "q", "চ": "y", "ছ": "Y",
+        "জ": "u", "ঝ": "U", "ঞ": "I", "ট": "t", "ঠ": "T", "ড": "e", "ঢ": "E",
+        "ণ": "B", "ত": "k", "থ": "K", "দ": "l", "ধ": "L", "ন": "b", "প": "r",
+        "ফ": "R", "ব": "h", "ভ": "H", "ম": "m", "য": "w", "র": "v", "ল": "V",
+        "শ": "M", "ষ": "N", "স": "n", "হ": "i", "ড়": "p", "ঢ়": "P", "য়": "W"
+      };
+      var CONS_KEY_AVRO = {
+        "ক": "k", "খ": "kh", "গ": "g", "ঘ": "gh", "ঙ": "Ng", "চ": "c", "ছ": "ch",
+        "জ": "j", "ঝ": "jh", "ঞ": "NG", "ট": "T", "ঠ": "Th", "ড": "D", "ঢ": "Dh",
+        "ণ": "N", "ত": "t", "থ": "th", "দ": "d", "ধ": "dh", "ন": "n", "প": "p",
+        "ফ": "f", "ব": "b", "ভ": "v", "ম": "m", "য": "z", "র": "r", "ল": "l",
+        "শ": "sh", "ষ": "Sh", "স": "s", "হ": "h", "ড়": "R", "ঢ়": "Rh", "য়": "y"
+      };
+      var VOWEL_KEY_BIJOY = { "অ": "F", "আ": "gf", "ই": "gd", "ঈ": "gD", "উ": "gs", "ঊ": "gS", "ঋ": "ga", "এ": "gc", "ঐ": "gC", "ও": "x", "ঔ": "gX" };
+      var VOWEL_KEY_AVRO = { "অ": "o", "আ": "a", "ই": "i", "ঈ": "I", "উ": "u", "ঊ": "U", "ঋ": "rri", "এ": "e", "ঐ": "OI", "ও": "O", "ঔ": "OU" };
+      var KAR_KEY_BIJOY = { "া": "f", "ি": "d", "ী": "D", "ু": "s", "ূ": "S", "ৃ": "a", "ে": "c", "ৈ": "C", "ো": "cf", "ৌ": "cX" };
+      var KAR_KEY_AVRO = { "া": "a", "ি": "i", "ী": "I", "ু": "u", "ূ": "U", "ৃ": "rri", "ে": "e", "ৈ": "OI", "ো": "O", "ৌ": "OU" };
+      var SIGN_KEY_BIJOY = { "ং": "Q", "ঃ": "|", "ঁ": "&", "ৎ": "\\", "।": "G", "৳": "$" };
+      var SIGN_KEY_AVRO = { "ং": "ng", "ঃ": ":", "ঁ": "^", "ৎ": "t``", "।": ".", "৳": "$" };
+      var BN_DIGIT_KEY = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
+
+      function normalizeBn(s) {
+        return s.replace(/\u09DF/g, "\u09AF\u09BC").replace(/\u09DC/g, "\u09A1\u09BC").replace(/\u09DD/g, "\u09A2\u09BC");
+      }
+      // split a Bangla word into units: {base:[cons...], kar, signs} | {vowel} | {other}
+      function banglaUnits(word) {
+        var rawChars = Array.from(normalizeBn(word));
+        var chars = [];
+        rawChars.forEach(function (c) {
+          if (c === "\u09BC" && chars.length) chars[chars.length - 1] += c;
+          else chars.push(c);
+        });
+        var units = [];
+        var i = 0;
+        var KARS = "ািীুূৃেৈোৌ";
+        var SIGNS = "ংঃঁ";
+        while (i < chars.length) {
+          var ch = chars[i];
+          if (VOWEL_KEY_AVRO[ch]) {
+            var u = { vowel: ch, signs: "" }; i++;
+            while (i < chars.length && SIGNS.indexOf(chars[i]) >= 0) { u.signs += chars[i]; i++; }
+            units.push(u); continue;
+          }
+          if (CONS_KEY_AVRO[ch]) {
+            var unit = { base: [ch], kar: "", signs: "", hasantEnd: false }; i++;
+            while (chars[i] === "্" && CONS_KEY_AVRO[chars[i + 1]]) {
+              unit.base.push(chars[i + 1]); i += 2;
+            }
+            if (chars[i] === "্") { unit.hasantEnd = true; i++; }
+            if (i < chars.length && KARS.indexOf(chars[i]) >= 0) { unit.kar = chars[i]; i++; }
+            while (i < chars.length && SIGNS.indexOf(chars[i]) >= 0) { unit.signs += chars[i]; i++; }
+            units.push(unit); continue;
+          }
+          units.push({ other: ch }); i++;
+        }
+        return units;
+      }
+
+      function bijoyKeysFor(word) {
+        var out = "";
+        banglaUnits(word).forEach(function (u) {
+          if (u.other !== undefined) {
+            out += SIGN_KEY_BIJOY[u.other] || BN_DIGIT_KEY[u.other] || u.other;
+            return;
+          }
+          if (u.vowel) {
+            out += VOWEL_KEY_BIJOY[u.vowel];
+            Array.from(u.signs).forEach(function (s) { out += SIGN_KEY_BIJOY[s] || ""; });
+            return;
+          }
+          var base = u.base.slice();
+          var reph = false;
+          if (base.length > 1 && base[0] === "র" && base[1] !== "য" && base[1] !== "র") {
+            reph = true; base = base.slice(1);
+          }
+          var cluster = "";
+          base.forEach(function (cons, idx) {
+            if (idx === 0) cluster += CONS_KEY_BIJOY[cons];
+            else if (cons === "র") cluster += "z";
+            else if (cons === "য") cluster += "Z";
+            else cluster += "g" + CONS_KEY_BIJOY[cons];
+          });
+          var karKey = u.kar ? KAR_KEY_BIJOY[u.kar] : "";
+          if (u.kar === "ি" || u.kar === "ে" || u.kar === "ৈ") {
+            out += karKey + cluster + (reph ? "A" : "");
+          } else if (u.kar === "ো" || u.kar === "ৌ") {
+            out += "c" + cluster + (reph ? "A" : "") + karKey[1];
+          } else {
+            out += cluster + (reph ? "A" : "") + karKey;
+          }
+          if (u.hasantEnd) out += "g";
+          Array.from(u.signs).forEach(function (s) { out += SIGN_KEY_BIJOY[s] || ""; });
+        });
+        return out;
+      }
+
+      function avroKeysFor(word) {
+        var units = banglaUnits(word);
+        var out = "";
+        units.forEach(function (u, idx) {
+          if (u.other !== undefined) {
+            out += SIGN_KEY_AVRO[u.other] || BN_DIGIT_KEY[u.other] || u.other;
+            return;
+          }
+          if (u.vowel) {
+            var prevU = units[idx - 1];
+            var afterKar = prevU && ((prevU.base && prevU.kar) || prevU.vowel);
+            var afterBare = prevU && prevU.base && !prevU.kar;
+            if (afterKar && u.vowel === "ও") out += "o";
+            else if (afterBare && u.vowel === "ও") out += "`O";
+            else if ((afterKar || afterBare) && (u.vowel === "আ" || u.vowel === "অ")) out += "`" + VOWEL_KEY_AVRO[u.vowel];
+            else out += VOWEL_KEY_AVRO[u.vowel];
+            Array.from(u.signs).forEach(function (s) { out += SIGN_KEY_AVRO[s] || ""; });
+            return;
+          }
+          var base = u.base.slice();
+          var prefix = "";
+          if (base.length > 1 && base[0] === "র" && base[1] !== "য" && base[1] !== "র") {
+            prefix = "rr"; base = base.slice(1);
+          }
+          var cluster = "";
+          base.forEach(function (cons, j) {
+            if (j === 0) cluster += CONS_KEY_AVRO[cons];
+            else if (cons === "য") cluster += "y";
+            else if (cons === "ব") cluster += "w";
+            else cluster += CONS_KEY_AVRO[cons];
+          });
+          out += prefix + cluster;
+          if (u.kar) out += KAR_KEY_AVRO[u.kar];
+          else if (!u.hasantEnd && idx < units.length - 1 && !u.signs) out += "o";
+          if (u.hasantEnd) out += ",,";
+          Array.from(u.signs).forEach(function (s) { out += SIGN_KEY_AVRO[s] || ""; });
+        });
+        return out;
+      }
+      // BIJOY END
+
+
+      function parseWord(s) { var p = s.split("="); return { bn: normalizeBn(p[0]), avro: p[1] }; }
+      function uniqueWords(list) {
+        var seen = {}, out = [];
+        list.forEach(function (s) {
+          var w = parseWord(s);
+          if (!seen[w.bn]) { seen[w.bn] = 1; out.push(w); }
+        });
+        return out;
+      }
+      function bnNumber(n) {
+        return String(n).split("").map(function (d) { return BN_DIGITS[+d]; }).join("");
+      }
+      function buildNumberWords(count) {
+        var seen = {}, out = [];
+        function push(bn) {
+          bn = normalizeBn(bn);
+          if (!seen[bn]) { seen[bn] = 1; out.push({ bn: bn }); }
+        }
+        shuffle(NUMBER_TOKENS).slice(0, Math.ceil(count / 4)).forEach(push);
+        var guard = 0;
+        while (out.length < count && guard++ < count * 30) {
+          var r = Math.random();
+          if (r < 0.45) { // plain number, 2-6 digits
+            var len = 2 + Math.floor(Math.random() * 5), n = "";
+            for (var i = 0; i < len; i++) n += Math.floor(Math.random() * 10);
+            if (n[0] === "0") n = String(1 + Math.floor(Math.random() * 9)) + n.slice(1);
+            push(bnNumber(n));
+          } else if (r < 0.65) { // money
+            push("৳" + bnNumber((1 + Math.floor(Math.random() * 200)) * 10));
+          } else if (r < 0.8) { // percent / year-like
+            push(Math.random() < 0.5
+              ? bnNumber(5 + Math.floor(Math.random() * 96)) + "%"
+              : bnNumber(1950 + Math.floor(Math.random() * 77)));
+          } else if (r < 0.92) { // phone-style, starts 01
+            var ph = "01";
+            for (var j = 0; j < 7; j++) ph += Math.floor(Math.random() * 10);
+            push(bnNumber(ph));
+          } else {
+            push(NUMBER_TOKENS[Math.floor(Math.random() * NUMBER_TOKENS.length)]);
+          }
+        }
+        return shuffle(out).slice(0, count);
+      }
+      function shuffle(a) {
+        a = a.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+      function buildWords(mode, count, customText) {
+        var out = [];
+        if (mode === "custom") {
+          var words = (customText || "").trim().split(/\s+/).filter(Boolean)
+            .map(function (w) { return { bn: normalizeBn(w) }; });
+          if (!words.length) return [];
+          while (out.length < count) words.forEach(function (w) { out.push(w); });
+          return out.slice(0, count);
+        }
+        if (mode === "numbers") return buildNumberWords(count);
+        if (mode === "sentence") {
+          var queue = shuffle(SENTENCES);
+          while (out.length < count) {
+            if (!queue.length) queue = shuffle(SENTENCES);
+            queue.shift().forEach(function (w) { out.push(parseWord(w)); });
+          }
+        } else {
+          // whole pool is shuffled once, so no word repeats within a test
+          var pool = shuffle(uniqueWords(mode === "hard" ? HARD : EASY));
+          while (out.length < count) {
+            pool.forEach(function (word) {
+              if (!out.length || out[out.length - 1].bn !== word.bn) out.push(word);
+            });
+            pool = shuffle(pool);
+          }
+        }
+        return out.slice(0, count);
+      }
+      function hintFor(word) {
+        if (!word) return "";
+        if (state.layout === "bijoy") return bijoyKeysFor(word.bn);
+        if (word.avro) return word.avro;
+        var gen = avroKeysFor(word.bn);
+        return avroToBangla(gen) === word.bn ? gen : "";
+      }
+
+      /* ================= state ================= */
+      var segmenter = (typeof Intl !== "undefined" && Intl.Segmenter)
+        ? new Intl.Segmenter("bn", { granularity: "grapheme" }) : null;
+      function graphemes(s) {
+        if (!s) return [];
+        if (segmenter) return Array.from(segmenter.segment(s), function (x) { return x.segment; });
+        return Array.from(s);
+      }
+      var state = {
+        layout: "avro", mode: "easy", duration: 60, hints: true, sound: true, volume: 70, labels: true,
+        words: [], idx: 0, raw: "", direct: "",
+        started: false, finished: false, startAt: 0, timer: null, remain: 60,
+        correctWords: 0, attempted: 0, correctChars: 0, targetChars: 0,
+        mistakes: [], history: [], bestWpm: 0, lastWpm: -1, lastCpm: -1
+      };
+      var $ = function (id) { return document.getElementById(id); };
+      var passageInner = $("passageInner"), passageCaret = $("passageCaret"),
+          typedEl = $("typed"), rawEl = $("raw"),
+          hintBox = $("hint"), hintText = $("hintText"), imeInput = $("imeInput");
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      /* ================= keyboard ================= */
+      var KB_ROWS = [
+        [["`","`"],["1","1"],["2","2"],["3","3"],["4","4"],["5","5"],["6","6"],["7","7"],["8","8"],["9","9"],["0","0"],["-","-"],["=","="],["⌫","Backspace","wide mod"]],
+        [["Tab","Tab","wide mod"],["q","q"],["w","w"],["e","e"],["r","r"],["t","t"],["y","y"],["u","u"],["i","i"],["o","o"],["p","p"],["[","["],["]","]"],["\\","\\","wide mod"]],
+        [["Caps","CapsLock","wider mod"],["a","a"],["s","s"],["d","d"],["f","f"],["g","g"],["h","h"],["j","j"],["k","k"],["l","l"],[";",";"],["'","'"],["Enter","Enter","wider mod"]],
+        [["⇧ Shift","Shift","wider mod"],["z","z"],["x","x"],["c","c"],["v","v"],["b","b"],["n","n"],["m","m"],[",",","],[".","."],["/","/"],["⇧ Shift","Shift","wider mod"]],
+        [["Ctrl","Control","wide mod"],["Alt","Alt","wide mod"],["Space - শব্দ শেষ"," ","space mod"],["Alt","Alt","wide mod"],["Ctrl","Control","wide mod"]]
+      ];
+      // Avro sublabels: [normal, shift]
+      var AVRO_LABELS = {
+        "`":["ভাঙন",""], "1":["১",""], "2":["২",""], "3":["৩",""], "4":["৪","৳"], "5":["৫",""], "6":["৬","ঁ"],
+        "7":["৭",""], "8":["৮",""], "9":["৯",""], "0":["০",""],
+        "w":["্ব",""], "e":["এ ে",""], "r":["র","ড়"], "t":["ত","ট"], "y":["য় ্য",""], "u":["উ ু","ঊ ূ"],
+        "i":["ই ি","ঈ ী"], "o":["অ","ও ো"], "p":["প",""],
+        "a":["আ া",""], "s":["স","শ"], "d":["দ","ড"], "f":["ফ",""], "g":["গ",""], "h":["হ",""],
+        "j":["জ",""], "k":["ক",""], "l":["ল",""], ";":["","ঃ"],
+        "z":["য","্য"], "c":["চ",""], "v":["ভ",""], "b":["ব",""], "n":["ন","ণ"], "m":["ম",""],
+        ",":[",, ্",""], ".":["।",""]
+      };
+      var keyEls = {};
+      (function buildKeyboard() {
+        var kb = $("keyboard");
+        KB_ROWS.forEach(function (row) {
+          var rowEl = document.createElement("div");
+          rowEl.className = "kb-row";
+          row.forEach(function (k) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "key" + (k[2] ? " " + k[2] : "") + (k[1] === "f" || k[1] === "j" ? " home" : "");
+            btn.dataset.key = k[1];
+            btn.setAttribute("aria-label", "Key " + k[0]);
+            var shift = document.createElement("span"); shift.className = "shift-bn";
+            var lat = document.createElement("span"); lat.className = "lat"; lat.textContent = k[0];
+            var bn = document.createElement("span"); bn.className = "bn";
+            btn.appendChild(shift); btn.appendChild(lat); btn.appendChild(bn);
+            btn.addEventListener("pointerdown", function (e) { e.preventDefault(); onScreenKey(k[1]); });
+            rowEl.appendChild(btn);
+            (keyEls[k[1]] = keyEls[k[1]] || []).push(btn);
+          });
+          kb.appendChild(rowEl);
+        });
+      })();
+      function refreshKeyLabels() {
+        Object.keys(keyEls).forEach(function (id) {
+          var normal = "", shift = "";
+          if (state.labels) {
+            if (state.layout === "bijoy") {
+              normal = BIJOY_MAP[id] || "";
+              var shifted = SHIFT_OF[id];
+              shift = shifted ? (BIJOY_MAP[shifted] || "") : "";
+              if (id >= "0" && id <= "9") normal = BN_DIGITS[+id];
+              if (id === "4") shift = "৳";
+              if (id === "7") shift = "ঁ";
+            } else {
+              var pair = AVRO_LABELS[id];
+              if (pair) { normal = pair[0]; shift = pair[1]; }
+            }
+          }
+          keyEls[id].forEach(function (el) {
+            el.querySelector(".bn").textContent = normal;
+            el.querySelector(".shift-bn").textContent = shift;
+          });
+        });
+        $("kbTitle").innerHTML = state.layout === "bijoy"
+          ? 'বিজয় লেআউট <span>· প্রতিটি কীতে নির্দিষ্ট বাংলা অক্ষর (Shift = উপরেরটি)</span>'
+          : 'অভ্র ফনেটিক <span>· সাধারণ QWERTY লেআউট, উচ্চারণ লিখুন</span>';
+        $("kbNote").innerHTML = state.layout === "bijoy"
+          ? 'বিজয়ে <code>j</code>=ক <code>h</code>=ব <code>g</code>=হসন্ত। ি, ে, ৈ ব্যঞ্জনের <b>আগে</b> টাইপ হয়: কি = <code>d</code><code>j</code>, কো = <code>c</code><code>j</code><code>f</code>। রেফ (র্) অক্ষরের পরে <code>Shift</code>+<code>a</code>: কর্ম = <code>j</code><code>m</code><code>A</code>।'
+          : 'ইংরেজি অক্ষরে বাংলা শব্দের উচ্চারণ লিখুন: <code>ami</code> আমি, <code>bhalO</code> ভালো। বড় হাতের অক্ষরে <b>Shift</b> লাগবে, যেমন <code>T</code>=ট, <code>O</code>=ো, <code>Sh</code>=ষ।';
+        $("subtitle").innerHTML = state.layout === "bijoy"
+          ? 'বিজয় লেআউটে প্রতিটি কীতে নির্দিষ্ট বাংলা অক্ষর - <code>j</code> ক, <code>h</code> ব, <code>g</code> হসন্ত। অথবা অভ্র ফনেটিক বেছে নিন।'
+          : 'অভ্র ফনেটিকে ইংরেজি অক্ষরে বাংলা লিখুন - <code>ami</code> → আমি, <code>bangla</code> → বাংলা। অথবা বিজয় লেআউট বেছে নিন।';
+        renderCheat();
+      }
+      var SHIFTED = { "!":"1","@":"2","#":"3","$":"4","%":"5","^":"6","&":"7","*":"8","(":"9",")":"0",
+        "_":"-","+":"=","{":"[","}":"]","|":"\\",":":";","\"":"'","<":",",">":".","?":"/","~":"`" };
+      var SHIFT_OF = {};
+      Object.keys(SHIFTED).forEach(function (s) { SHIFT_OF[SHIFTED[s]] = s; });
+      "abcdefghijklmnopqrstuvwxyz".split("").forEach(function (c) { SHIFT_OF[c] = c.toUpperCase(); });
+      function keyIdFor(ch) {
+        if (ch === " ") return " ";
+        if (/^[A-Z]$/.test(ch)) return ch.toLowerCase();
+        if (SHIFTED[ch]) return SHIFTED[ch];
+        return ch;
+      }
+      function needsShift(ch) { return /^[A-Z]$/.test(ch) || !!SHIFTED[ch]; }
+      function flashKey(id) {
+        (keyEls[id] || []).forEach(function (el) {
+          el.classList.add("pressed");
+          setTimeout(function () { el.classList.remove("pressed"); }, 130);
+        });
+      }
+      function markNextKey() {
+        document.querySelectorAll(".key.next").forEach(function (el) { el.classList.remove("next"); });
+        if (!state.hints || state.finished || state.direct) return;
+        var word = state.words[state.idx];
+        if (!word) return;
+        var hint = hintFor(word);
+        if (!hint) return;
+        var nextCh = null;
+        if (state.raw === hint) nextCh = " ";
+        else if (hint.indexOf(state.raw) === 0) nextCh = hint[state.raw.length];
+        else nextCh = "Backspace";
+        if (!nextCh) return;
+        (keyEls[keyIdFor(nextCh)] || []).forEach(function (el) { el.classList.add("next"); });
+        if (needsShift(nextCh)) (keyEls["Shift"] || []).forEach(function (el) { el.classList.add("next"); });
+      }
+
+      /* ================= cheat sheet ================= */
+      function renderCheat() {
+        if (state.layout === "bijoy") {
+          $("cheatTitle").textContent = "বিজয় লেআউট - এক নজরে";
+          $("cheatBody").innerHTML =
+            '<div><h3>হোম রো</h3><p><code>a</code>ৃ <code>s</code>ু <code>d</code>ি <code>f</code>া <code>g</code>্ (হসন্ত) <code>h</code>ব <code>j</code>ক <code>k</code>ত <code>l</code>দ</p>' +
+            '<p class="ex">Shift দিলে: <code>A</code>র্ <code>S</code>ূ <code>D</code>ী <code>F</code>অ <code>G</code>। <code>H</code>ভ <code>J</code>খ <code>K</code>থ <code>L</code>ধ</p></div>' +
+            '<div><h3>উপরের ও নিচের রো</h3><p><code>q</code>ঙ <code>w</code>য <code>e</code>ড <code>r</code>প <code>t</code>ট <code>y</code>চ <code>u</code>জ <code>i</code>হ <code>o</code>গ <code>p</code>ড়</p>' +
+            '<p><code>z</code>্র <code>x</code>ও <code>c</code>ে <code>v</code>র <code>b</code>ন <code>n</code>স <code>m</code>ম <code>\\</code>ৎ</p>' +
+            '<p class="ex">Shift: ং য় ঢ ফ ঠ ছ ঝ ঞ ঘ ঢ় · ্য ৗ ৈ ল ণ ষ শ ঃ</p></div>' +
+            '<div><h3>নিয়ম</h3><p>ি, ে, ৈ আগে: কি <code>dj</code> কে <code>cj</code> কৈ <code>Cj</code><br />ো দুই ভাগে: কো <code>cjf</code> · কৌ <code>cjX</code><br />যুক্তাক্ষরে মাঝখানে <code>g</code>: ক্ত <code>jgk</code> ক্ষ <code>jgN</code> বন্ধু <code>hbgLs</code><br />রেফ পরে: কর্ম <code>jmA</code> · স্বরবর্ণ <code>g</code>+কার: আ <code>gf</code> ই <code>gd</code> এ <code>gc</code></p></div>';
+        } else {
+          $("cheatTitle").textContent = "অভ্র ফনেটিক নিয়ম - এক নজরে";
+          $("cheatBody").innerHTML =
+            '<div><h3>স্বরবর্ণ ও কার</h3><p><code>o</code>অ <code>a</code>আ/া <code>i</code>ই/ি <code>I</code>/<code>ee</code>ঈ/ী <code>u</code>/<code>oo</code>উ/ু <code>U</code>ঊ/ূ <code>e</code>এ/ে <code>OI</code>ঐ/ৈ <code>O</code>ও/ো <code>OU</code>ঔ/ৌ <code>rri</code>ঋ/ৃ</p>' +
+            '<p class="ex">ছোট <code>o</code> নীরব: <code>kor</code>কর, কিন্তু <code>bhalO</code>ভালো।</p></div>' +
+            '<div><h3>ব্যঞ্জনবর্ণ</h3><p><code>k</code>ক <code>kh</code>খ <code>g</code>গ <code>gh</code>ঘ <code>Ng</code>ঙ <code>c</code>চ <code>ch</code>ছ <code>j</code>জ <code>jh</code>ঝ <code>NG</code>ঞ <code>T</code>ট <code>Th</code>ঠ <code>D</code>ড <code>Dh</code>ঢ <code>N</code>ণ <code>t</code>ত <code>th</code>থ <code>d</code>দ <code>dh</code>ধ <code>n</code>ন <code>p</code>প <code>f</code>ফ <code>b</code>ব <code>v</code>ভ <code>m</code>ম <code>z</code>য <code>r</code>র <code>l</code>ল <code>sh</code>শ <code>Sh</code>ষ <code>s</code>স <code>h</code>হ <code>R</code>ড় <code>y</code>য়</p></div>' +
+            '<div><h3>যুক্তাক্ষর ও চিহ্ন</h3><p>ব্যঞ্জন পাশাপাশি লিখলেই যুক্ত হয়: <code>bondhu</code>বন্ধু<br /><code>rr</code> রেফ: <code>korrmo</code>কর্ম · <code>y</code> য-ফলা: <code>bidyaloy</code>বিদ্যালয় · <code>w</code> ব-ফলা: <code>bishwo</code>বিশ্ব<br /><code>ng</code>ং <code>:</code>ঃ <code>^</code>ঁ <code>.</code>। <code>$</code>৳ <code>0-9</code>০-৯<br />যুক্ত ভাঙতে ব্যাকটিক <code>`</code>: <code>am`ra</code>আমরা</p></div>';
+        }
+      }
+
+      /* ================= mechanical key sound (synthesized, no audio files) =================
+         Each press layers: a short filtered-noise transient (switch click),
+         a pitch-dropping sine body (the "thock"), a faint case resonance and
+         a low bottom-out thump, sent through a compressor so fast typing
+         never clips. Space is deeper, Backspace sharper, a wrong key gets a
+         dull buzz, and key release adds a quiet up-click. */
+      var audioCtx = null, masterGain = null, noiseBuf = null, wetGain = null;
+      function initAudio() {
+        if (audioCtx) {
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          return audioCtx;
+        }
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+          var comp = audioCtx.createDynamicsCompressor();
+          comp.threshold.value = -18; comp.knee.value = 18;
+          comp.ratio.value = 12; comp.attack.value = 0.002; comp.release.value = 0.12;
+          comp.connect(audioCtx.destination);
+          masterGain = audioCtx.createGain();
+          masterGain.connect(comp);
+          applyVolume();
+          // shared white-noise buffer, reused by every keystroke (no latency)
+          var len = Math.floor(audioCtx.sampleRate * 0.25);
+          noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          var data = noiseBuf.getChannelData(0);
+          for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          // tiny generated room: decaying noise impulse, mixed very low
+          var irLen = Math.floor(audioCtx.sampleRate * 0.14);
+          var ir = audioCtx.createBuffer(2, irLen, audioCtx.sampleRate);
+          for (var c = 0; c < 2; c++) {
+            var ch = ir.getChannelData(c);
+            for (var j = 0; j < irLen; j++) {
+              ch[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / irLen, 2.6);
+            }
+          }
+          var verb = audioCtx.createConvolver();
+          verb.buffer = ir;
+          wetGain = audioCtx.createGain();
+          wetGain.gain.value = 0.1;
+          wetGain.connect(verb); verb.connect(comp);
+          if (audioCtx.state === "suspended") audioCtx.resume();
+        } catch (e) { audioCtx = null; }
+        return audioCtx;
+      }
+      function applyVolume() {
+        if (!masterGain) return;
+        var v = state.sound ? state.volume / 100 : 0;
+        masterGain.gain.value = Math.pow(v, 1.4) * 0.95;
+      }
+      function env(gainNode, t, peak, decay) {
+        gainNode.gain.setValueAtTime(0.0001, t);
+        gainNode.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), t + 0.002);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+      }
+      function noiseHit(t, type, freq, q, peak, decay) {
+        var src = audioCtx.createBufferSource();
+        src.buffer = noiseBuf;
+        src.playbackRate.value = 0.9 + Math.random() * 0.2;
+        var filter = audioCtx.createBiquadFilter();
+        filter.type = type; filter.frequency.value = freq; filter.Q.value = q;
+        var g = audioCtx.createGain();
+        env(g, t, peak, decay);
+        src.connect(filter); filter.connect(g);
+        g.connect(masterGain); g.connect(wetGain);
+        src.start(t, Math.random() * 0.1);
+        src.stop(t + decay + 0.02);
+      }
+      function toneHit(t, type, from, to, peak, decay) {
+        var osc = audioCtx.createOscillator();
+        osc.type = type;
+        osc.frequency.setValueAtTime(from, t);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(to, 30), t + decay * 0.75);
+        var g = audioCtx.createGain();
+        env(g, t, peak, decay);
+        osc.connect(g);
+        g.connect(masterGain); g.connect(wetGain);
+        osc.start(t); osc.stop(t + decay + 0.02);
+      }
+      // stable per-key pitch: number row brighter, bottom row deeper
+      function keyPitch(ch) {
+        var rows = ["1234567890-=", "qwertyuiop[]\\", "asdfghjkl;'", "zxcvbnm,./"];
+        var base = 175, c = (ch || "").toLowerCase();
+        for (var r = 0; r < rows.length; r++) {
+          var idx = rows[r].indexOf(c);
+          if (idx >= 0) { base = [205, 190, 172, 155][r] + (idx - rows[r].length / 2) * 2.2; break; }
+        }
+        return base * (0.97 + Math.random() * 0.06);
+      }
+      function playKey(kind, ch) {
+        if (!state.sound || state.volume <= 0) return;
+        if (!initAudio()) return;
+        var t = audioCtx.currentTime;
+        if (kind === "release") {
+          noiseHit(t, "bandpass", 3200 + Math.random() * 900, 1.1, 0.05, 0.028);
+          toneHit(t, "sine", 340, 210, 0.018, 0.03);
+          return;
+        }
+        if (kind === "error") {
+          toneHit(t, "sawtooth", 150, 88, 0.07, 0.11);
+          toneHit(t, "sine", 118, 62, 0.16, 0.1);
+          noiseHit(t, "lowpass", 620, 0.7, 0.12, 0.06);
+          return;
+        }
+        var base, body, decay, clickFreq, clickGain, thumpGain;
+        if (kind === "space") {
+          base = 96 * (0.97 + Math.random() * 0.05); body = 0.62; decay = 0.17;
+          clickFreq = 1500; clickGain = 0.1; thumpGain = 0.34;
+        } else if (kind === "backspace") {
+          base = 238 * (0.97 + Math.random() * 0.06); body = 0.34; decay = 0.075;
+          clickFreq = 3600; clickGain = 0.2; thumpGain = 0.1;
+        } else if (kind === "enter") {
+          base = 158; body = 0.46; decay = 0.12;
+          clickFreq = 2100; clickGain = 0.14; thumpGain = 0.2;
+        } else if (kind === "modifier") {
+          base = 205; body = 0.14; decay = 0.05;
+          clickFreq = 2800; clickGain = 0.07; thumpGain = 0.04;
+        } else {
+          base = keyPitch(ch); body = 0.42; decay = 0.105;
+          clickFreq = 2600 + Math.random() * 900; clickGain = 0.16; thumpGain = 0.16;
+        }
+        noiseHit(t, "bandpass", clickFreq, 0.9, clickGain, 0.02);          // switch click
+        noiseHit(t, "highpass", 5200, 0.7, clickGain * 0.35, 0.009);       // tactile tick
+        toneHit(t, "sine", base * 2.15, base * 0.55, body, decay);         // thock body
+        toneHit(t, "triangle", base, base * 0.8, body * 0.32, decay * 1.35); // case resonance
+        noiseHit(t, "lowpass", kind === "space" ? 340 : 520, 0.6, thumpGain, decay * 0.55); // bottom-out
+      }
+
+      /* ================= test flow ================= */
+      /* The hidden input must hold focus or a system Avro/Bijoy IME (ibus)
+         never delivers composition to the page and typing looks dead.
+         Keep it focused: autofocus on load, click anywhere on the card,
+         and refocus after every control. */
+      function focusInput() {
+        if (document.activeElement === imeInput) return;
+        try { imeInput.focus({ preventScroll: true }); } catch (err) { imeInput.focus(); }
+      }
+      function syncStartTab() {
+        var tab = $("startTab");
+        if (state.finished) tab.textContent = "Done";
+        else if (document.activeElement !== imeInput) tab.textContent = "এখানে ক্লিক করে টাইপ করুন";
+        else tab.textContent = state.started ? "Keep going" : "Start typing";
+      }
+      function newTest(keepWords) {
+        clearInterval(state.timer);
+        if (!keepWords || !state.words.length) {
+          state.words = buildWords(state.mode, 220, $("customText").value);
+        }
+        state.idx = 0; state.raw = ""; state.direct = "";
+        state.started = false; state.finished = false;
+        state.remain = state.duration;
+        state.correctWords = 0; state.attempted = 0;
+        state.correctChars = 0; state.targetChars = 0;
+        state.mistakes = []; state.history = []; state.lastWpm = -1; state.lastCpm = -1;
+        imeInput.value = "";
+        $("overlay").classList.remove("show"); $("overlay").dataset.state = "closed";
+        renderPassage(); renderCompose(); renderStats();
+        var ae = document.activeElement;
+        if (state.mode !== "custom" && !(ae && (ae.tagName === "TEXTAREA" || ae.type === "range"))) focusInput();
+        syncStartTab();
+      }
+      var wordEls = [], graphemeEls = [];
+      function renderPassage() {
+        passageInner.innerHTML = "";
+        wordEls = []; graphemeEls = [];
+        if (!state.words.length) {
+          passageInner.textContent = "উপরে নিজের বাংলা লেখা বসিয়ে শুরু করুন।";
+          return;
+        }
+        state.words.forEach(function (w, i) {
+          var span = document.createElement("span");
+          span.className = "w" + (i === 0 ? " current" : "");
+          var gs = graphemes(w.bn).map(function (g) {
+            var el = document.createElement("span");
+            el.className = "g";
+            el.textContent = g;
+            span.appendChild(el);
+            return el;
+          });
+          wordEls.push(span);
+          graphemeEls.push(gs);
+          passageInner.appendChild(span);
+          passageInner.appendChild(document.createTextNode(" "));
+        });
+      }
+      /* Per-grapheme state of the current word. Avro/Bijoy composition means
+         the typed text is often not a literal prefix mid-word (ban -> বান on
+         the way to বাংলা, Bijoy ি typed before its consonant), so a grapheme
+         still on the hinted keystroke path counts as "active", not wrong. */
+      function analyzeCurrent(word, typedN) {
+        var tg = graphemes(word.bn), yg = graphemes(typedN);
+        var hint = hintFor(word);
+        var onPath = !typedN || word.bn.indexOf(typedN) === 0 ||
+          (!state.direct && !!hint && hint.indexOf(state.raw) === 0);
+        var fm = -1;
+        for (var i = 0; i < Math.min(tg.length, yg.length); i++) {
+          if (yg[i] !== tg[i]) { fm = i; break; }
+        }
+        var states = tg.map(function (g, i) {
+          if (i >= yg.length) return "";
+          if (yg[i] === g) return "ok";
+          return onPath && fm >= 0 && i >= fm ? "active" : "bad";
+        });
+        var caretG, caretP = 0;
+        if (!typedN) caretG = 0;
+        else if (yg.length > tg.length) caretG = tg.length;
+        else if (onPath) {
+          caretG = states.indexOf("active");
+          if (caretG < 0) caretG = states.indexOf("");
+          if (caretG < 0) caretG = tg.length;
+          else {
+            var start = 0;
+            for (var j = 0; j < caretG; j++) start += tg[j].length;
+            var len = tg[caretG].length || 1, done;
+            if (word.bn.indexOf(typedN) === 0) done = typedN.length - start;
+            else if (hint && state.raw) done = word.bn.length * state.raw.length / hint.length - start;
+            else done = len / 2;
+            caretP = Math.max(0, Math.min(1, done / len));
+          }
+        } else caretG = Math.min(yg.length, tg.length);
+        return { tg: tg, yg: yg, states: states, onPath: onPath, caretG: caretG, caretP: caretP };
+      }
+      function updateCurrentWord(animate) {
+        var word = state.words[state.idx], span = wordEls[state.idx], gs = graphemeEls[state.idx];
+        if (!word || !span || !gs) return null;
+        var typedN = normalizeBn(currentTyped());
+        var a = analyzeCurrent(word, typedN);
+        gs.forEach(function (el, i) {
+          var show = i < a.yg.length ? a.yg[i] : a.tg[i];
+          if (el.textContent !== show) el.textContent = show;
+          var next = "g" + (a.states[i] ? " " + a.states[i] : "");
+          if (el.className !== next) {
+            el.className = next;
+            if (animate && a.states[i] && !reducedMotion.matches && el.animate) {
+              el.animate(
+                [{ transform: "scale(1.16)" }, { transform: "scale(1)" }],
+                { duration: 160, easing: "ease-out" });
+            }
+          }
+        });
+        span.querySelectorAll(".extra").forEach(function (el) { el.remove(); });
+        a.yg.slice(a.tg.length, a.tg.length + 12).forEach(function (g) {
+          var el = document.createElement("span");
+          el.className = "g extra";
+          el.textContent = g;
+          span.appendChild(el);
+        });
+        span.classList.toggle("bad", !!typedN && !a.onPath);
+        return a;
+      }
+      /* The caret lives outside the scrolling inner text: its row stays put
+         (second row once past the first line) while the lines glide under
+         it, and its x glides from letter to letter. */
+      var caretPlaced = false, caretBlinkTimer = null;
+      function placeCaret(a, instant) {
+        var span = wordEls[state.idx];
+        if (!a || !span || state.finished) {
+          passageCaret.classList.add("hidden");
+          passageCaret.classList.remove("typing");
+          if (!span) passageInner.style.transform = "translateY(0)";
+          return;
+        }
+        var lineH = parseFloat(getComputedStyle($("passage")).lineHeight) || 52;
+        var lineIndex = Math.round(span.offsetTop / lineH);
+        var shift = Math.max(0, (lineIndex - 1) * lineH);
+        var gs = graphemeEls[state.idx] || [];
+        var x;
+        if (a.caretG < gs.length) {
+          var el = gs[a.caretG];
+          x = passageInner.offsetLeft + el.offsetLeft + el.offsetWidth * a.caretP - 1;
+        } else {
+          var extras = span.querySelectorAll(".extra");
+          var last = extras.length ? extras[extras.length - 1] : gs[gs.length - 1];
+          x = last
+            ? passageInner.offsetLeft + last.offsetLeft + last.offsetWidth + 1
+            : passageInner.offsetLeft + span.offsetLeft + span.offsetWidth;
+        }
+        var row = lineIndex === 0 ? 0 : 1;
+        var y = row * lineH + (lineH - passageCaret.offsetHeight) / 2;
+        if (instant || !caretPlaced) {
+          passageInner.classList.add("no-anim");
+          passageCaret.classList.add("no-anim");
+        }
+        passageInner.style.transform = "translateY(" + (-shift) + "px)";
+        passageCaret.style.transform = "translate(" + x + "px," + y + "px)";
+        passageCaret.classList.remove("hidden");
+        if (instant || !caretPlaced) {
+          void passageCaret.offsetWidth;
+          passageInner.classList.remove("no-anim");
+          passageCaret.classList.remove("no-anim");
+          caretPlaced = true;
+        }
+        passageCaret.classList.add("typing");
+        clearTimeout(caretBlinkTimer);
+        caretBlinkTimer = setTimeout(function () {
+          passageCaret.classList.remove("typing");
+        }, 700);
+      }
+      function refreshPassagePosition() {
+        placeCaret(updateCurrentWord(false), true);
+      }
+      function currentTyped() {
+        if (state.direct) return state.direct;
+        return state.layout === "bijoy" ? bijoyToBangla(state.raw) : avroToBangla(state.raw);
+      }
+      function renderCompose() {
+        var word = state.words[state.idx];
+        var typed = currentTyped();
+        var analysis = updateCurrentWord(true);
+        typedEl.className = "typed";
+        if (!typed) {
+          typedEl.innerHTML = '<span class="placeholder">কীবোর্ডে টাইপ শুরু করুন - লেখা এখানে উঠবে…</span><span class="caret"></span>';
+        } else {
+          typedEl.textContent = typed;
+          var caret = document.createElement("span"); caret.className = "caret";
+          typedEl.appendChild(caret);
+          if (word) typedEl.classList.add(analysis && analysis.onPath ? "ok" : "bad");
+        }
+        if (state.direct) rawEl.textContent = "সরাসরি বাংলা ইনপুট (সিস্টেম কীবোর্ড)";
+        else if (state.raw) {
+          rawEl.innerHTML = "কী চাপছেন: <b></b>";
+          rawEl.querySelector("b").textContent = state.raw;
+        } else rawEl.textContent = word ? "শব্দ: " + word.bn + " - Space চাপলে শব্দ শেষ" : "";
+        var hint = word ? hintFor(word) : "";
+        hintBox.style.display = state.hints && hint ? "" : "none";
+        if (hint && state.hints) {
+          if (!state.direct && hint.indexOf(state.raw) === 0 && state.raw.length < hint.length) {
+            hintText.innerHTML = '<span class="done-part"></span><span class="next-part"></span><span class="rest-part"></span>';
+            hintText.children[0].textContent = state.raw;
+            hintText.children[1].textContent = hint[state.raw.length];
+            hintText.children[2].textContent = hint.slice(state.raw.length + 1);
+          } else hintText.textContent = hint;
+        }
+        placeCaret(analysis);
+        markNextKey();
+      }
+      function elapsedSec() {
+        if (!state.started) return 0;
+        return Math.min(state.duration, (Date.now() - state.startAt) / 1000);
+      }
+      function liveWpm() {
+        var el = elapsedSec();
+        if (el < 1) return 0;
+        return Math.round((state.correctChars / 5) / (el / 60));
+      }
+      function liveCpm() {
+        var el = elapsedSec();
+        if (el < 1) return 0;
+        return Math.round(state.correctChars / (el / 60));
+      }
+      function accuracy() {
+        if (!state.targetChars) return 0;
+        return Math.round((state.correctChars / state.targetChars) * 100);
+      }
+      function setTile(id, value, lastKey) {
+        var el = $(id);
+        el.textContent = value;
+        if (state[lastKey] !== value && state[lastKey] !== -1) {
+          el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+        }
+        state[lastKey] = value;
+      }
+      function renderStats() {
+        $("statTime").textContent = Math.max(0, Math.ceil(state.remain));
+        $("statTime").style.setProperty("--p",
+          String(state.duration ? Math.max(0, Math.min(1, state.remain / state.duration)) : 0));
+        $("statSeconds").classList.toggle("low", state.started && state.remain <= 10);
+        setTile("statWpm", liveWpm(), "lastWpm");
+        setTile("statCpm", liveCpm(), "lastCpm");
+        $("statAcc").textContent = accuracy();
+      }
+      function startTimer() {
+        if (state.started || state.finished || !state.words.length) return;
+        state.started = true;
+        state.startAt = Date.now();
+        syncStartTab();
+        var card = $("typeCard"), r = card.getBoundingClientRect();
+        if (r.bottom > window.innerHeight || r.top < 0) {
+          card.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "center" });
+        }
+        state.timer = setInterval(function () {
+          state.remain = state.duration - elapsedSec();
+          renderStats();
+          if (state.remain <= 0) finish();
+        }, 200);
+      }
+      function commitWord() {
+        var word = state.words[state.idx];
+        if (!word) return null;
+        var typed = currentTyped();
+        if (!typed) return null;
+        var ok = normalizeBn(typed) === word.bn;
+        if (!ok) {
+          var compose = $("compose");
+          compose.classList.remove("shake"); void compose.offsetWidth;
+          compose.classList.add("shake");
+        }
+        var tg = graphemes(word.bn), yg = graphemes(normalizeBn(typed)), correct = 0;
+        for (var i = 0; i < Math.min(tg.length, yg.length); i++) if (tg[i] === yg[i]) correct++;
+        state.correctChars += correct + (ok ? 1 : 0);
+        state.targetChars += tg.length + 1;
+        state.attempted++;
+        var mistake = null;
+        if (ok) state.correctWords++;
+        else {
+          mistake = { target: word.bn, typed: typed, hint: hintFor(word) };
+          state.mistakes.push(mistake);
+        }
+        state.history.push({
+          raw: state.raw, direct: state.direct, ok: ok,
+          correct: correct, targetLen: tg.length, mistake: mistake
+        });
+        var span = wordEls[state.idx], gs = graphemeEls[state.idx] || [];
+        gs.forEach(function (el, i) {
+          el.textContent = i < yg.length ? yg[i] : tg[i];
+          el.className = "g " + (yg[i] === tg[i] ? "ok" : "bad");
+        });
+        if (span) { span.classList.remove("current", "bad"); span.classList.add(ok ? "done-ok" : "done-bad"); }
+        state.idx++;
+        state.raw = ""; state.direct = ""; imeInput.value = "";
+        var next = wordEls[state.idx];
+        if (next) next.classList.add("current");
+        renderCompose(); renderStats();
+        if (state.idx >= state.words.length) finish();
+        return ok;
+      }
+      function commitWithSound(kind) {
+        var ok = commitWord();
+        if (ok === null) return;
+        playKey(ok ? kind : "error");
+      }
+      function finish() {
+        if (state.finished) return;
+        if (currentTyped() && state.idx < state.words.length) {
+          commitWord();
+          if (state.finished) return;
+        }
+        state.finished = true;
+        syncStartTab();
+        passageCaret.classList.add("hidden");
+        passageCaret.classList.remove("typing");
+        clearInterval(state.timer);
+        state.remain = Math.max(0, state.duration - elapsedSec());
+        renderStats();
+        syncStartTab();
+        var wpm = liveWpm();
+        if (wpm > state.bestWpm) state.bestWpm = wpm;
+        $("resWpm").textContent = wpm;
+        $("resCpm").textContent = liveCpm();
+        $("resAcc").textContent = accuracy();
+        $("resWords").textContent = state.correctWords + "/" + state.attempted;
+        var modeName = { easy: "শব্দ", sentence: "বাক্য", hard: "যুক্তাক্ষর", numbers: "সংখ্যা", custom: "নিজের লেখা" }[state.mode];
+        $("resDesc").textContent = (state.layout === "bijoy" ? "বিজয়" : "অভ্র") + " লেআউট · " +
+          modeName + " · " + state.duration + " সেকেন্ডের টেস্ট";
+        $("resLevel").textContent =
+          wpm >= 60 ? "অসাধারণ গতি" : wpm >= 45 ? "খুব দ্রুত" : wpm >= 35 ? "দ্রুত" :
+          wpm >= 25 ? "ভালো" : wpm >= 15 ? "অনুশীলন চলছে" : "শুরুটা হয়েছে";
+        $("resBest").textContent = state.bestWpm ? "এই সেশনে আপনার সেরা: " + state.bestWpm + " words/min" : "";
+        var box = $("mistakesBox"), list = $("mistakesList");
+        list.innerHTML = "";
+        box.hidden = !state.mistakes.length;
+        state.mistakes.slice(0, 12).forEach(function (m) {
+          var li = document.createElement("li");
+          var wrong = document.createElement("span"); wrong.className = "typed-wrong"; wrong.textContent = m.typed;
+          var arrow = document.createElement("span"); arrow.className = "arrow"; arrow.textContent = " → ";
+          var right = document.createElement("b"); right.textContent = m.target;
+          li.appendChild(wrong); li.appendChild(arrow); li.appendChild(right);
+          if (m.hint) {
+            var code = document.createElement("code"); code.textContent = m.hint;
+            li.appendChild(document.createTextNode("  ")); li.appendChild(code);
+          }
+          list.appendChild(li);
+        });
+        $("overlay").classList.add("show"); $("overlay").dataset.state = "open";
+        $("againBtn").focus();
+      }
+
+      /* ================= input ================= */
+      function typedIsWrong() {
+        var word = state.words[state.idx];
+        if (!word) return false;
+        var typed = currentTyped();
+        if (!typed || word.bn.indexOf(normalizeBn(typed)) === 0) return false;
+        var hint = hintFor(word); // still on the hinted keystroke path (e.g. O of OI, pre-typed ি)
+        if (hint && !state.direct && hint.indexOf(state.raw) === 0) return false;
+        return true;
+      }
+      function typeKey(ch) {
+        if (state.finished) return;
+        startTimer();
+        state.direct = "";
+        state.raw += ch;
+        playKey(typedIsWrong() ? "error" : "key", ch);
+        renderCompose();
+      }
+      /* Backspace on an empty word steps back into the previous word,
+         un-committing its score, so lines glide back down too. */
+      function stepBackWord() {
+        if (state.idx <= 0 || !state.history.length) return false;
+        var h = state.history.pop();
+        var cur = wordEls[state.idx];
+        if (cur) {
+          cur.classList.remove("current", "bad");
+          var curTg = state.words[state.idx] ? graphemes(state.words[state.idx].bn) : [];
+          (graphemeEls[state.idx] || []).forEach(function (el, i) {
+            el.className = "g";
+            if (curTg[i] !== undefined) el.textContent = curTg[i];
+          });
+          cur.querySelectorAll(".extra").forEach(function (el) { el.remove(); });
+        }
+        state.attempted--;
+        if (h.ok) state.correctWords--;
+        state.correctChars -= h.correct + (h.ok ? 1 : 0);
+        state.targetChars -= h.targetLen + 1;
+        if (h.mistake) {
+          var mi = state.mistakes.indexOf(h.mistake);
+          if (mi >= 0) state.mistakes.splice(mi, 1);
+        }
+        state.idx--;
+        state.raw = h.raw; state.direct = h.direct; imeInput.value = h.direct;
+        var span = wordEls[state.idx];
+        if (span) {
+          span.classList.remove("done-ok", "done-bad");
+          span.classList.add("current");
+        }
+        return true;
+      }
+      function backspace(wholeWord) {
+        if (state.finished) return;
+        if (state.direct || state.raw) {
+          if (state.direct) {
+            state.direct = wholeWord ? "" : graphemes(state.direct).slice(0, -1).join("");
+            imeInput.value = state.direct;
+          } else state.raw = wholeWord ? "" : state.raw.slice(0, -1);
+        } else if (stepBackWord() && wholeWord) {
+          state.raw = ""; state.direct = ""; imeInput.value = "";
+        }
+        playKey("backspace");
+        renderCompose(); renderStats();
+      }
+      function onScreenKey(id) {
+        if ($("overlay").classList.contains("show")) return;
+        flashKey(id);
+        if (id === "Backspace") { backspace(false); return; }
+        if (id === " ") { if (currentTyped()) { startTimer(); commitWithSound("space"); } return; }
+        if (id === "Enter") { commitWithSound("enter"); return; }
+        if (id.length === 1) {
+          var word = state.words[state.idx];
+          var ch = id;
+          var hint = word ? hintFor(word) : "";
+          if (state.hints && hint && hint.indexOf(state.raw) === 0) {
+            var nxt = hint[state.raw.length];
+            if (nxt && keyIdFor(nxt) === id) ch = nxt;
+          }
+          typeKey(ch);
+        }
+      }
+      document.addEventListener("keydown", function (e) {
+        var overlayOpen = $("overlay").classList.contains("show");
+        var inTextarea = e.target && e.target.tagName === "TEXTAREA";
+        if (inTextarea) return;
+        if (e.key === "Escape") { e.preventDefault(); newTest(false); return; }
+        if (overlayOpen) {
+          if (e.key === "Enter") { e.preventDefault(); newTest(true); }
+          return;
+        }
+        if (e.metaKey || e.altKey) return;
+        if (e.ctrlKey) {
+          if (e.key === "Backspace") { e.preventDefault(); backspace(true); }
+          return;
+        }
+        if (e.isComposing || e.key === "Process") return;
+        if (e.key === "Backspace") { e.preventDefault(); flashKey("Backspace"); backspace(false); return; }
+        if (e.key === " " || e.key === "Spacebar") {
+          e.preventDefault(); flashKey(" ");
+          if (currentTyped()) { startTimer(); commitWithSound("space"); }
+          else playKey("space");
+          return;
+        }
+        if (e.key === "Enter") { e.preventDefault(); flashKey("Enter"); commitWithSound("enter"); return; }
+        if (e.key === "Tab") { e.preventDefault(); return; }
+        if (e.key && e.key.length === 1) {
+          if (/[\u0980-\u09FE]/.test(e.key)) {
+            e.preventDefault(); startTimer();
+            state.raw = ""; state.direct += e.key;
+            playKey(typedIsWrong() ? "error" : "key", e.key);
+            renderCompose(); return;
+          }
+          e.preventDefault();
+          flashKey(keyIdFor(e.key));
+          if (needsShift(e.key)) flashKey("Shift");
+          typeKey(e.key);
+        } else if (["Shift", "CapsLock", "Control", "Alt"].indexOf(e.key) >= 0) {
+          flashKey(e.key);
+          if (!e.repeat) playKey("modifier");
+        }
+      });
+      document.addEventListener("keyup", function (e) {
+        if (e.target && e.target.tagName === "TEXTAREA") return;
+        if (e.key && (e.key.length === 1 || e.key === "Backspace" || e.key === "Enter")) {
+          playKey("release");
+        }
+      });
+      // pre-warm audio on the first interaction so the first keystroke has no delay
+      document.addEventListener("pointerdown", function () { if (state.sound) initAudio(); }, { once: true });
+      function handleImeValue(composing) {
+        var v = imeInput.value;
+        if (/[\u0980-\u09FE]/.test(v)) {
+          startTimer();
+          state.raw = "";
+          state.direct = v.replace(/\s+$/, "");
+          renderCompose();
+          if (composing) return;
+          if (/\s$/.test(v)) commitWithSound("space");
+          else playKey(typedIsWrong() ? "error" : "key");
+        } else if (!composing) imeInput.value = "";
+      }
+      imeInput.addEventListener("input", function (e) { handleImeValue(!!e.isComposing); });
+      imeInput.addEventListener("compositionupdate", function () { handleImeValue(true); });
+      imeInput.addEventListener("compositionend", function () { handleImeValue(false); });
+      imeInput.addEventListener("focus", syncStartTab);
+      imeInput.addEventListener("blur", function () { setTimeout(syncStartTab, 0); });
+      $("typeCard").addEventListener("pointerdown", function () { focusInput(); });
+
+      /* ================= controls ================= */
+      function wireTabs(id, attr, fn) {
+        $(id).addEventListener("click", function (e) {
+          var btn = e.target.closest("button");
+          if (!btn) return;
+          $(id).querySelectorAll("button").forEach(function (b) {
+            var on = b === btn;
+            b.classList.toggle("active", on);
+            b.dataset.state = on ? "on" : "off";
+            b.setAttribute("aria-pressed", String(on));
+          });
+          btn.blur();
+          fn(btn.dataset[attr]);
+        });
+      }
+      wireTabs("layoutTabs", "layout", function (v) {
+        state.layout = v;
+        refreshKeyLabels();
+        newTest(true);
+      });
+      wireTabs("modeTabs", "mode", function (v) {
+        state.mode = v;
+        $("customCard").classList.toggle("show", v === "custom");
+        newTest(false);
+      });
+      wireTabs("durationTabs", "sec", function (v) { state.duration = +v; newTest(false); });
+      wireTabs("kbHintTabs", "labels", function (v) { state.labels = v === "on"; refreshKeyLabels(); focusInput(); });
+      $("hintBtn").addEventListener("click", function () {
+        state.hints = !state.hints;
+        this.setAttribute("aria-pressed", String(state.hints));
+        this.dataset.state = state.hints ? "on" : "off";
+        this.blur(); renderCompose(); focusInput();
+      });
+      function syncSoundUI() {
+        $("soundBtn").setAttribute("aria-pressed", String(state.sound));
+        $("soundBtn").dataset.state = state.sound ? "on" : "off";
+        $("volume").style.setProperty("--p", state.volume + "%");
+        $("volumeWrap").classList.toggle("off", !state.sound);
+        $("volume").value = state.volume;
+        $("volumeVal").textContent = state.volume + "%";
+        applyVolume();
+      }
+      $("soundBtn").addEventListener("click", function () {
+        state.sound = !state.sound;
+        if (state.sound && state.volume === 0) state.volume = 70;
+        syncSoundUI();
+        this.blur(); focusInput();
+        if (state.sound) { initAudio(); playKey("key", "k"); }
+      });
+      $("volume").addEventListener("input", function () {
+        state.volume = +this.value;
+        if (state.volume > 0) state.sound = true;
+        syncSoundUI();
+      });
+      $("volume").addEventListener("change", function () {
+        this.blur(); focusInput();
+        if (state.sound) { initAudio(); playKey("key", "k"); }
+      });
+      $("restartBtn").addEventListener("click", function () { this.blur(); newTest(false); });
+      $("againBtn").addEventListener("click", function () { this.blur(); newTest(true); });
+      $("newBtn").addEventListener("click", function () { this.blur(); newTest(false); });
+      $("customStart").addEventListener("click", function () {
+        this.blur();
+        var text = $("customText").value.trim();
+        var count = text ? text.split(/\s+/).filter(Boolean).length : 0;
+        $("customNote").textContent = count
+          ? count + "টি শব্দ নিয়ে টেস্ট তৈরি - নিচে টাইপ শুরু করুন।"
+          : "আগে কিছু বাংলা লেখা বসান।";
+        if (count) {
+          newTest(false);
+          focusInput(); syncStartTab();
+          $("typeCard").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+
+      var resizeTimer = null;
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(refreshPassagePosition, 120);
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(refreshPassagePosition);
+      }
+
+      refreshKeyLabels();
+      syncSoundUI();
+      newTest(false);
+    </script>
   </body>
 </html>
